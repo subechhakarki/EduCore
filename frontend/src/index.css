@@ -1,0 +1,23 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  /* EduCore blue (from the high-fidelity designs) */
+  --color-brand-50: #eef4fd;
+  --color-brand-100: #dcefff;
+  --color-brand-200: #b9d6fb;
+  --color-brand-500: #2a73e0;
+  --color-brand-600: #0156d4;
+  --color-brand-700: #0047b3;
+  --color-brand-800: #073b74;
+  --color-brand-900: #04305f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+}

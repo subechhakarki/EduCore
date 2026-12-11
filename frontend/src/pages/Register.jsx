@@ -1,10 +1,14 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Input from "../components/ui/Input";
 import PasswordInput from "../components/ui/PasswordInput";
 import Button from "../components/ui/Button";
+import Alert from "../components/ui/Alert";
 import { validateRegister } from "../utils/validators";
+import { registerUser } from "../api/authApi";
+import { useAuth } from "../context/authContext";
+import { dashboardPath } from "../utils/roles";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -15,19 +19,47 @@ export default function Register() {
     agreeTerms: false,
   });
   const [errors, setErrors] = useState({});
+  const [serverError, setServerError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
+  // Already logged in? No need to register again
+  if (user) {
+    return <Navigate to={dashboardPath(user.role)} replace />;
+  }
 
   function handleChange(e) {
     const { name, type, value, checked } = e.target;
     setForm({ ...form, [name]: type === "checkbox" ? checked : value });
   }
 
-  function handleSubmit(e) {
+  async function handleSubmit(e) {
     e.preventDefault();
+    setServerError("");
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
-    // Not connected to the backend yet
-    console.log("Valid register form:", form);
+
+    setSubmitting(true);
+    try {
+      await registerUser({
+        name: form.name.trim(),
+        email: form.email.trim(),
+        password: form.password,
+      });
+      navigate("/login", {
+        state: { registered: "Account created. Log in with your new email and password." },
+      });
+    } catch (error) {
+      // 409 = email already registered
+      if (error.status === 409) {
+        setErrors({ email: error.message });
+      } else {
+        setServerError(error.message);
+      }
+      setSubmitting(false);
+    }
   }
 
   return (
@@ -44,6 +76,7 @@ export default function Register() {
       }
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
+        <Alert>{serverError}</Alert>
         <Input
           id="name"
           name="name"
@@ -111,8 +144,8 @@ export default function Register() {
             <p className="mt-1.5 text-[12.5px] text-red-600">{errors.agreeTerms}</p>
           )}
         </div>
-        <Button type="submit" className="w-full">
-          Create account
+        <Button type="submit" className="w-full" disabled={submitting}>
+          {submitting ? "Creating account…" : "Create account"}
         </Button>
         <p className="text-center text-[11.5px] text-slate-500">
           New accounts start as students. An admin can change your role.

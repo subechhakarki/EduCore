@@ -1,6 +1,7 @@
 import express from "express";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
+import userRoutes from "./src/routes/userRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -23,6 +24,9 @@ app.get("/api/health", (req, res) => {
 
 // AUTH ROUTES
 app.use("/api/auth", authRoutes);
+
+// USER ROUTES (admin only)
+app.use("/api/users", userRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

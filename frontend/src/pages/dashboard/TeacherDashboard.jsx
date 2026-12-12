@@ -5,6 +5,7 @@ import StatCard from "../../components/dashboard/StatCard";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/dashboard/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
+import ManageUsers from "../../components/dashboard/ManageUsers";
 import {
   BookIcon,
   ClipboardIcon,
@@ -27,7 +28,6 @@ const quickActions = [
 ];
 
 const adminActions = [
-  { label: "Manage users", text: "Change roles for teachers and students." },
   { label: "Manage categories", text: "Organise the course catalogue." },
 ];
 
@@ -55,6 +55,8 @@ export default function TeacherDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
+          {isAdmin && <ManageUsers currentUser={user} />}
+
           <Panel title={isAdmin ? "All courses" : "Your courses"}>
             <EmptyState
               icon={<BookIcon />}

@@ -15,3 +15,19 @@ The frontend calls `/api/...` and Vite forwards those requests to the backend
 - Teachers (`instructor`) and admins land on `/dashboard/teacher`.
 - To test the teacher or admin dashboard, change a user's role from the backend folder:
   `node src/scripts/setRole.js someone@example.com instructor` (or `admin`, `student`).
+
+## Default admin
+
+When the backend starts, it creates an admin account if it does not exist yet:
+
+- Email: `admin@educore.test`
+- Password: `Admin@123`
+
+You can change these with `ADMIN_NAME`, `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `backend/.env`
+(only used the first time, when the account is created).
+
+Log in as the admin to see **Manage users** on the dashboard, where you can promote or demote
+anyone between Student, Teacher and Admin. The admin-only API routes are:
+
+- `GET /api/users?search=&role=` lists users
+- `PATCH /api/users/:id/role` with `{ "role": "instructor" }` changes a role

@@ -1,10 +1,14 @@
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Terms from "./pages/Terms";
 import NotFound from "./pages/NotFound";
+import DashboardRedirect from "./pages/dashboard/DashboardRedirect";
+import StudentDashboard from "./pages/dashboard/StudentDashboard";
+import TeacherDashboard from "./pages/dashboard/TeacherDashboard";
 
 export default function App() {
   return (
@@ -13,6 +17,18 @@ export default function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/terms" element={<Terms />} />
+
+        {/* Logged-in users only */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/dashboard" element={<DashboardRedirect />} />
+        </Route>
+        <Route element={<ProtectedRoute roles={["student"]} />}>
+          <Route path="/dashboard/student" element={<StudentDashboard />} />
+        </Route>
+        <Route element={<ProtectedRoute roles={["instructor", "admin"]} />}>
+          <Route path="/dashboard/teacher" element={<TeacherDashboard />} />
+        </Route>
+
         <Route path="*" element={<NotFound />} />
       </Route>
 

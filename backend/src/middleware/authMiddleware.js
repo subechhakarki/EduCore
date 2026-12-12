@@ -1,5 +1,6 @@
 import { COOKIE_NAME, verifyToken } from "../utils/token.js";
 import { AppError } from "../utils/AppError.js";
+import { findById } from "../models/userModel.js";
 
 // Only lets logged-in users through. Reads the JWT from the login cookie
 // and puts the user's id on req.userId.
@@ -19,4 +20,21 @@ export function protect(req, res, next) {
 
     req.userId = decoded.id;
     next();
+}
+
+// Use after protect: only lets users with one of the given roles through.
+// Loads the user fresh from the database so role changes apply straight away.
+// Example: router.use(protect, authorize("admin"));
+export function authorize(...roles) {
+    return async (req, res, next) => {
+        const user = await findById(req.userId);
+        if (!user) {
+            throw new AppError("User no longer exists", 401);
+        }
+        if (!roles.includes(user.role)) {
+            throw new AppError("You do not have permission to do this", 403);
+        }
+        req.user = user;
+        next();
+    };
 }

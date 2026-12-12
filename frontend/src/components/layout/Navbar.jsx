@@ -1,9 +1,18 @@
 import { useEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
-import { ChevronDown, CloseIcon, MenuIcon, SearchIcon } from "../ui/Icons";
+import {
+  ChevronDown,
+  CloseIcon,
+  GridIcon,
+  LogoutIcon,
+  MenuIcon,
+  SearchIcon,
+} from "../ui/Icons";
+import { useAuth } from "../../context/authContext";
+import { ROLE_LABELS, dashboardPath } from "../../utils/roles";
 
 const categories = ["Programming", "Design", "Business"];
 
@@ -31,16 +40,39 @@ outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15"
   );
 }
 
+function initials(name) {
+  return name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
   const exploreRef = useRef(null);
+  const userMenuRef = useRef(null);
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
-  // Close the Explore menu when clicking outside it
+  async function handleLogout() {
+    setUserMenuOpen(false);
+    setOpen(false);
+    await logout();
+    navigate("/login");
+  }
+
+  // Close the Explore and user menus when clicking outside them
   useEffect(() => {
     function handleClick(e) {
       if (exploreRef.current && !exploreRef.current.contains(e.target)) {
         setExploreOpen(false);
+      }
+      if (userMenuRef.current && !userMenuRef.current.contains(e.target)) {
+        setUserMenuOpen(false);
       }
     }
     document.addEventListener("click", handleClick);
@@ -83,14 +115,64 @@ export default function Navbar() {
 
         <NavSearch className="hidden max-w-md flex-1 md:block" />
 
-        <div className="ml-auto hidden items-center gap-3 md:flex">
-          <Button as={Link} to="/login" variant="ghost">
-            Log in
-          </Button>
-          <Button as={Link} to="/register">
-            Join for free
-          </Button>
-        </div>
+        {user ? (
+          <div className="ml-auto hidden items-center gap-3 md:flex">
+            <Link
+              to={dashboardPath(user.role)}
+              className="text-sm font-semibold text-slate-700 hover:text-brand-600"
+            >
+              {user.role === "student" ? "My Learning" : "Dashboard"}
+            </Link>
+            <div ref={userMenuRef} className="relative">
+              <button
+                type="button"
+                onClick={() => setUserMenuOpen(!userMenuOpen)}
+                aria-expanded={userMenuOpen}
+                aria-label="Account menu"
+                className="inline-flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-slate-100"
+              >
+                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
+                  {initials(user.name)}
+                </span>
+                <ChevronDown />
+              </button>
+              {userMenuOpen && (
+                <div className="absolute top-full right-0 mt-2 w-60 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
+                  <div className="border-b border-slate-100 px-3 pt-1 pb-2.5">
+                    <p className="truncate text-sm font-semibold text-slate-900">{user.name}</p>
+                    <p className="truncate text-xs text-slate-500">{user.email}</p>
+                    <p className="mt-1 text-xs font-medium text-brand-600">
+                      {ROLE_LABELS[user.role] ?? user.role}
+                    </p>
+                  </div>
+                  <Link
+                    to={dashboardPath(user.role)}
+                    onClick={() => setUserMenuOpen(false)}
+                    className="mt-1 flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                  >
+                    <GridIcon /> Dashboard
+                  </Link>
+                  <button
+                    type="button"
+                    onClick={handleLogout}
+                    className="flex w-full items-center gap-2 rounded-md px-3 py-2 text-sm text-red-600 hover:bg-red-50"
+                  >
+                    <LogoutIcon /> Log out
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+        ) : (
+          <div className="ml-auto hidden items-center gap-3 md:flex">
+            <Button as={Link} to="/login" variant="ghost">
+              Log in
+            </Button>
+            <Button as={Link} to="/register">
+              Join for free
+            </Button>
+          </div>
+        )}
 
         <button
           type="button"
@@ -118,14 +200,25 @@ text-slate-700 hover:bg-slate-100 md:hidden"
                 {item}
               </a>
             ))}
-            <div className="mt-2 grid grid-cols-2 gap-2">
-              <Button as={Link} to="/login" variant="outline">
-                Log in
-              </Button>
-              <Button as={Link} to="/register">
-                Join for free
-              </Button>
-            </div>
+            {user ? (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Button as={Link} to={dashboardPath(user.role)} onClick={() => setOpen(false)}>
+                  Dashboard
+                </Button>
+                <Button variant="outline" onClick={handleLogout}>
+                  Log out
+                </Button>
+              </div>
+            ) : (
+              <div className="mt-2 grid grid-cols-2 gap-2">
+                <Button as={Link} to="/login" variant="outline">
+                  Log in
+                </Button>
+                <Button as={Link} to="/register">
+                  Join for free
+                </Button>
+              </div>
+            )}
           </Container>
         </div>
       )}

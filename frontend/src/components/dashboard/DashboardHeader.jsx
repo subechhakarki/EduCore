@@ -14,7 +14,9 @@ export default function DashboardHeader({ user, subtitle }) {
         </h1>
         {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
       </div>
-      <RoleBadge role={user.role} label={`${ROLE_LABELS[user.role] ?? user.role} account`} />
+      <p className="text-sm text-slate-600">
+        Signed in as <RoleBadge role={user.role} label={ROLE_LABELS[user.role] ?? user.role} />
+      </p>
     </div>
   );
 }

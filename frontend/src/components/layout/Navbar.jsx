@@ -4,25 +4,37 @@ import Container from "./Container";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
 import {
+  BookIcon,
   ChevronDown,
   CloseIcon,
   GridIcon,
   LogoutIcon,
+  MegaphoneIcon,
   MenuIcon,
   SearchIcon,
 } from "../ui/Icons";
 import { useAuth } from "../../context/authContext";
-import { ROLE_LABELS, dashboardPath } from "../../utils/roles";
+import { ROLE_LABELS, dashboardPath, isStaff } from "../../utils/roles";
+import { CATEGORIES } from "../../constants/courseOptions";
 
-const categories = ["Programming", "Design", "Business"];
+const exploreLinks = [
+  ...CATEGORIES.map((c) => ({ label: c, to: `/courses?category=${c}` })),
+  { label: "All courses", to: "/courses" },
+];
 
-function NavSearch({ className = "" }) {
+// Searching sends the user to the course catalogue page
+function NavSearch({ className = "", onDone }) {
+  const navigate = useNavigate();
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const term = e.target.elements.q.value.trim();
+    navigate(term ? `/courses?search=${encodeURIComponent(term)}` : "/courses");
+    onDone?.();
+  }
+
   return (
-    <form
-      role="search"
-      className={`relative ${className}`}
-      onSubmit={(e) => e.preventDefault()}
-    >
+    <form role="search" className={`relative ${className}`} onSubmit={handleSubmit}>
       <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-slate-500">
         <SearchIcon />
       </span>
@@ -31,7 +43,9 @@ function NavSearch({ className = "" }) {
       </label>
       <input
         id="nav-search"
+        name="q"
         type="search"
+        maxLength={100}
         placeholder="What do you want to learn?"
         className="h-9 w-full rounded-full border border-slate-300 bg-white pr-4 pl-10 text-sm
 outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15"
@@ -98,15 +112,15 @@ export default function Navbar() {
           </button>
           {exploreOpen && (
             <ul className="absolute top-full left-0 mt-2 min-w-52 rounded-lg border border-slate-200 bg-white p-2 shadow-lg">
-              {[...categories, "All courses"].map((item) => (
-                <li key={item}>
-                  <a
-                    href="/#courses"
+              {exploreLinks.map((item) => (
+                <li key={item.label}>
+                  <Link
+                    to={item.to}
                     onClick={() => setExploreOpen(false)}
                     className="block rounded-md px-3 py-2 text-slate-800 hover:bg-slate-100"
                   >
-                    {item}
-                  </a>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -152,6 +166,22 @@ export default function Navbar() {
                   >
                     <GridIcon /> Dashboard
                   </Link>
+                  {isStaff(user) && (
+                    <Link
+                      to="/dashboard/courses"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                    >
+                      <BookIcon size={16} /> {user.role === "admin" ? "All courses" : "My courses"}
+                    </Link>
+                  )}
+                  <Link
+                    to="/dashboard/announcements"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                  >
+                    <MegaphoneIcon size={16} /> Announcements
+                  </Link>
                   <button
                     type="button"
                     onClick={handleLogout}
@@ -189,16 +219,16 @@ text-slate-700 hover:bg-slate-100 md:hidden"
       {open && (
         <div className="border-t border-slate-200 bg-white md:hidden">
           <Container className="flex flex-col gap-1 py-3">
-            <NavSearch className="mb-2" />
-            {categories.map((item) => (
-              <a
-                key={item}
-                href="/#courses"
+            <NavSearch className="mb-2" onDone={() => setOpen(false)} />
+            {exploreLinks.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
                 onClick={() => setOpen(false)}
                 className="rounded-md px-3 py-3 text-slate-700 hover:bg-slate-100"
               >
-                {item}
-              </a>
+                {item.label}
+              </Link>
             ))}
             {user ? (
               <div className="mt-2 grid grid-cols-2 gap-2">

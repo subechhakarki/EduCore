@@ -8,17 +8,17 @@ const columns = [
   {
     title: "Learn",
     links: [
-      { label: "Course catalogue", href: "/#courses" },
+      { label: "Course catalogue", to: "/courses" },
       { label: "Course series", href: "/#courses" },
-      { label: "My learning", to: "/login" },
+      { label: "My learning", to: "/dashboard" },
     ],
   },
   {
     title: "Categories",
     links: [
-      { label: "Programming", href: "/#courses" },
-      { label: "Design", href: "/#courses" },
-      { label: "Business", href: "/#courses" },
+      { label: "Programming", to: "/courses?category=Programming" },
+      { label: "Design", to: "/courses?category=Design" },
+      { label: "Business", to: "/courses?category=Business" },
     ],
   },
   {

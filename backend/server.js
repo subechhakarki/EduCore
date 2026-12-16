@@ -2,6 +2,7 @@ import express from "express";
 import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
+import courseRoutes from "./src/routes/courseRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -27,6 +28,9 @@ app.use("/api/auth", authRoutes);
 
 // USER ROUTES (admin only)
 app.use("/api/users", userRoutes);
+
+// COURSE ROUTES (CRUD: anyone can read, teachers and admins can write)
+app.use("/api/courses", courseRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

@@ -8,7 +8,9 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "seed": "node src/scripts/seedDemo.js",
+    "users": "node src/scripts/showUsers.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

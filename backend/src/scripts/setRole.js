@@ -1,9 +1,9 @@
 import pool from "../config/db.js";
+import { ALL_ROLES as ROLES } from "../constants/roles.js";
 
 // Changes a user's role so you can test the teacher and admin dashboards.
 // Run with: node src/scripts/setRole.js <email> <admin|instructor|student>
 const [email, role] = process.argv.slice(2);
-const ROLES = ["admin", "instructor", "student"];
 
 if (!email || !ROLES.includes(role)) {
     console.log("Usage: node src/scripts/setRole.js <email> <admin|instructor|student>");

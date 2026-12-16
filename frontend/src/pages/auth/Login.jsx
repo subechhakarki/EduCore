@@ -1,19 +1,20 @@
 import { useState } from "react";
 import { Link, Navigate, useLocation, useNavigate } from "react-router-dom";
-import AuthCard from "../components/auth/AuthCard";
-import Input from "../components/ui/Input";
-import PasswordInput from "../components/ui/PasswordInput";
-import Button from "../components/ui/Button";
-import Alert from "../components/ui/Alert";
-import { validateLogin } from "../utils/validators";
-import { useAuth } from "../context/authContext";
-import { dashboardPath } from "../utils/roles";
+import AuthCard from "../../components/auth/AuthCard";
+import Input from "../../components/ui/Input";
+import PasswordInput from "../../components/ui/PasswordInput";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
+import { validateLogin } from "../../validators/authValidator";
+import { useAuth } from "../../context/authContext";
+import { dashboardPath } from "../../utils/roles";
 
 export default function Login() {
   const [form, setForm] = useState({ email: "", password: "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [triedSubmit, setTriedSubmit] = useState(false);
   const { user, login } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
@@ -27,12 +28,16 @@ export default function Login() {
   }
 
   function handleChange(e) {
-    setForm({ ...form, [e.target.name]: e.target.value });
+    const next = { ...form, [e.target.name]: e.target.value };
+    setForm(next);
+    // After the first submit, errors update as the user fixes them
+    if (triedSubmit) setErrors(validateLogin(next));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
+    setTriedSubmit(true);
     const nextErrors = validateLogin(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -73,6 +78,7 @@ export default function Login() {
           label="Email"
           placeholder="name@example.com"
           autoComplete="email"
+          maxLength={150}
           value={form.email}
           onChange={handleChange}
           error={errors.email}

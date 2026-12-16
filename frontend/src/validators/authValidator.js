@@ -1,0 +1,67 @@
+// Same rules as backend/src/validators/authValidator.js, so the user sees
+// mistakes before the form is sent. The backend checks them again.
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const NAME_REGEX = /^[A-Za-z][A-Za-z .'-]*$/;
+
+// Shown as a live checklist under the password field on the register page
+export const PASSWORD_RULES = [
+  { label: "8 to 72 characters", test: (p) => p.length >= 8 && p.length <= 72 },
+  { label: "A letter", test: (p) => /[A-Za-z]/.test(p) },
+  { label: "A number", test: (p) => /[0-9]/.test(p) },
+  { label: "A symbol, like ! @ # $", test: (p) => /[^A-Za-z0-9]/.test(p) },
+];
+
+function emailError(email) {
+  const value = email.trim();
+  if (!value) return "Email is required";
+  if (value.length > 150) return "Email must be at most 150 characters";
+  if (!EMAIL_REGEX.test(value)) return "Enter a valid email address";
+  return null;
+}
+
+function nameError(name) {
+  const value = name.trim();
+  if (!value) return "Full name is required";
+  if (value.length < 2) return "Name must be at least 2 characters";
+  if (value.length > 100) return "Name must be at most 100 characters";
+  if (!NAME_REGEX.test(value)) {
+    return "Use letters only (spaces, dots, apostrophes and hyphens are fine)";
+  }
+  return null;
+}
+
+function passwordError(password) {
+  if (!password) return "Password is required";
+  if (password.length < 8) return "Password must be at least 8 characters";
+  if (password.length > 72) return "Password must be at most 72 characters";
+  if (!/[A-Za-z]/.test(password)) return "Password must contain a letter";
+  if (!/[0-9]/.test(password)) return "Password must contain a number";
+  if (!/[^A-Za-z0-9]/.test(password)) return "Password must contain a symbol";
+  return null;
+}
+
+// Removes the keys that have no error
+function clean(errors) {
+  return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
+}
+
+export function validateLogin({ email, password }) {
+  return clean({
+    email: emailError(email),
+    password: password ? null : "Password is required",
+  });
+}
+
+export function validateRegister({ name, email, password, confirmPassword, agreeTerms }) {
+  return clean({
+    name: nameError(name),
+    email: emailError(email),
+    password: passwordError(password),
+    confirmPassword: !confirmPassword
+      ? "Please confirm your password"
+      : confirmPassword !== password
+        ? "Passwords do not match"
+        : null,
+    agreeTerms: agreeTerms ? null : "You must agree to the Terms and Conditions",
+  });
+}

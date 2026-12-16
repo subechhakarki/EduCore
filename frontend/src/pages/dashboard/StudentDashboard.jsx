@@ -1,3 +1,5 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import DashboardHeader from "../../components/dashboard/DashboardHeader";
@@ -6,6 +8,8 @@ import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/dashboard/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
 import Button from "../../components/ui/Button";
+import AnnouncementItem from "../../components/announcements/AnnouncementItem";
+import { getAnnouncements } from "../../api/announcementsApi";
 import {
   AwardIcon,
   BookIcon,
@@ -25,6 +29,12 @@ const stats = [
 
 export default function StudentDashboard() {
   const { user } = useAuth();
+  const [announcements, setAnnouncements] = useState([]);
+
+  // Announcements come from the backend (published courses only)
+  useEffect(() => {
+    getAnnouncements().then((data) => setAnnouncements(data.announcements)).catch(() => {});
+  }, []);
 
   return (
     <DashboardShell>
@@ -41,9 +51,9 @@ export default function StudentDashboard() {
           <Panel
             title="Continue learning"
             action={
-              <a href="/#courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
                 Browse more
-              </a>
+              </Link>
             }
           >
             <EmptyState
@@ -51,7 +61,7 @@ export default function StudentDashboard() {
               title="You are not enrolled in any courses yet"
               text="Pick a course from the catalogue and your progress will show up here."
             >
-              <Button as="a" href="/#courses">
+              <Button as={Link} to="/courses">
                 Explore courses
               </Button>
             </EmptyState>
@@ -71,8 +81,23 @@ export default function StudentDashboard() {
           <Panel title="Upcoming deadlines">
             <EmptyState icon={<CalendarIcon />} title="No deadlines" text="Assignments due soon will be listed here." />
           </Panel>
-          <Panel title="Announcements">
-            <EmptyState icon={<MegaphoneIcon />} title="No announcements" text="News from your teachers will show up here." />
+          <Panel
+            title="Announcements"
+            action={
+              <Link to="/dashboard/announcements" className="text-[13px] font-semibold text-brand-600 hover:underline">
+                See all
+              </Link>
+            }
+          >
+            {announcements.length === 0 ? (
+              <EmptyState icon={<MegaphoneIcon />} title="No announcements" text="News from your teachers will show up here." />
+            ) : (
+              <ul className="divide-y divide-slate-100">
+                {announcements.slice(0, 3).map((a) => (
+                  <AnnouncementItem key={a.id} announcement={a} />
+                ))}
+              </ul>
+            )}
           </Panel>
         </div>
       </div>

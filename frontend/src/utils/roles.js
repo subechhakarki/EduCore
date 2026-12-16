@@ -11,3 +11,16 @@ export function dashboardPath(role) {
     ? "/dashboard/teacher"
     : "/dashboard/student";
 }
+
+// Teachers and admins can create and manage courses and announcements
+export const STAFF_ROLES = ["instructor", "admin"];
+
+export function isStaff(user) {
+  return STAFF_ROLES.includes(user?.role);
+}
+
+// Same rule as the backend (backend/src/utils/permissions.js):
+// admins can manage anything, teachers only what they own
+export function canManage(user, ownerId) {
+  return user?.role === "admin" || user?.id === ownerId;
+}

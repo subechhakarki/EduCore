@@ -1,7 +1,7 @@
 import { AppError } from "../utils/AppError.js";
 import { listUsers, updateRole } from "../models/userModel.js";
-
-const ROLES = ["admin", "instructor", "student"];
+import { ALL_ROLES as ROLES } from "../constants/roles.js";
+import { parseId } from "../utils/parseId.js";
 
 // GET /api/users?search=maya&role=student  (admin only)
 export async function getUsers(req, res) {
@@ -15,10 +15,7 @@ export async function getUsers(req, res) {
 
 // PATCH /api/users/:id/role  { "role": "instructor" }  (admin only)
 export async function changeRole(req, res) {
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id < 1) {
-        throw new AppError("Invalid user id", 400);
-    }
+    const id = parseId(req.params.id, "user id");
     const role = req.body?.role;
     if (!ROLES.includes(role)) {
         throw new AppError("Role must be admin, instructor or student", 400);

@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
-import AuthCard from "../components/auth/AuthCard";
-import Input from "../components/ui/Input";
-import PasswordInput from "../components/ui/PasswordInput";
-import Button from "../components/ui/Button";
-import Alert from "../components/ui/Alert";
-import { validateRegister } from "../utils/validators";
-import { registerUser } from "../api/authApi";
-import { useAuth } from "../context/authContext";
-import { dashboardPath } from "../utils/roles";
+import AuthCard from "../../components/auth/AuthCard";
+import Input from "../../components/ui/Input";
+import PasswordInput from "../../components/ui/PasswordInput";
+import Button from "../../components/ui/Button";
+import Alert from "../../components/ui/Alert";
+import PasswordRules from "../../components/auth/PasswordRules";
+import { validateRegister } from "../../validators/authValidator";
+import { registerUser } from "../../api/authApi";
+import { useAuth } from "../../context/authContext";
+import { dashboardPath } from "../../utils/roles";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -21,6 +22,7 @@ export default function Register() {
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [triedSubmit, setTriedSubmit] = useState(false);
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -31,12 +33,16 @@ export default function Register() {
 
   function handleChange(e) {
     const { name, type, value, checked } = e.target;
-    setForm({ ...form, [name]: type === "checkbox" ? checked : value });
+    const next = { ...form, [name]: type === "checkbox" ? checked : value };
+    setForm(next);
+    // After the first submit, errors update as the user fixes them
+    if (triedSubmit) setErrors(validateRegister(next));
   }
 
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
+    setTriedSubmit(true);
     const nextErrors = validateRegister(form);
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length > 0) return;
@@ -83,6 +89,7 @@ export default function Register() {
           label="Full name"
           placeholder="Maya Gurung"
           autoComplete="name"
+          maxLength={100}
           value={form.name}
           onChange={handleChange}
           error={errors.name}
@@ -94,6 +101,7 @@ export default function Register() {
           label="Email"
           placeholder="name@example.com"
           autoComplete="email"
+          maxLength={150}
           value={form.email}
           onChange={handleChange}
           error={errors.email}
@@ -103,12 +111,13 @@ export default function Register() {
           name="password"
           label="Password"
           placeholder="At least 8 characters"
-          hint="Use 8+ characters with a number and a symbol."
           autoComplete="new-password"
+          maxLength={72}
           value={form.password}
           onChange={handleChange}
           error={errors.password}
         />
+        <PasswordRules password={form.password} />
         <PasswordInput
           id="confirmPassword"
           name="confirmPassword"

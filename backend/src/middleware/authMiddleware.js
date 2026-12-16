@@ -22,6 +22,21 @@ export function protect(req, res, next) {
     next();
 }
 
+// For public routes that show more to some users (for example a draft course
+// to its own teacher). Never blocks: sets req.user when the cookie is valid.
+export async function optionalAuth(req, res, next) {
+    const token = req.cookies?.[COOKIE_NAME];
+    if (token) {
+        try {
+            const decoded = verifyToken(token);
+            req.user = await findById(decoded.id);
+        } catch {
+            req.user = undefined;
+        }
+    }
+    next();
+}
+
 // Use after protect: only lets users with one of the given roles through.
 // Loads the user fresh from the database so role changes apply straight away.
 // Example: router.use(protect, authorize("admin"));

@@ -3,6 +3,7 @@ import cookieParser from "cookie-parser";
 import authRoutes from "./src/routes/authRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
 import courseRoutes from "./src/routes/courseRoutes.js";
+import announcementRoutes from "./src/routes/announcementRoutes.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
@@ -31,6 +32,9 @@ app.use("/api/users", userRoutes);
 
 // COURSE ROUTES (CRUD: anyone can read, teachers and admins can write)
 app.use("/api/courses", courseRoutes);
+
+// ANNOUNCEMENT ROUTES (CRUD: logged-in users read, teachers and admins write)
+app.use("/api/announcements", announcementRoutes);
 
 app.use(notFound);
 app.use(errorHandler);

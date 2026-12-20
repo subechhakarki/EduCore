@@ -57,6 +57,37 @@ export async function updateProfilePicture(id, profilePicture) {
     return result.rows[0];
 }
 
+// Includes the password hash, so only use it to check a password
+export async function findPasswordHash(id) {
+    const result = await pool.query("SELECT password_hash FROM users WHERE id = $1", [id]);
+    return result.rows[0]?.password_hash;
+}
+
+// Update a user's own details. passwordHash = null keeps the old password.
+export async function updateUser(id, { name, email, passwordHash = null }) {
+    const result = await pool.query(
+        `UPDATE users
+SET name = $1, email = $2, password_hash = COALESCE($3, password_hash)
+WHERE id = $4
+RETURNING ${PUBLIC_COLUMNS}`,
+        [name, email, passwordHash, id],
+    );
+    return result.rows[0];
+}
+
+// Also deletes the user's courses and announcements (ON DELETE CASCADE)
+export async function deleteUser(id) {
+    const result = await pool.query("DELETE FROM users WHERE id = $1", [id]);
+    return result.rowCount > 0;
+}
+
+export async function countAdmins() {
+    const result = await pool.query(
+        "SELECT COUNT(*)::int AS total FROM users WHERE role = 'admin'",
+    );
+    return result.rows[0].total;
+}
+
 // Default admin so someone can log in and manage roles.
 // Change these in .env (ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME).
 export async function seedDefaultAdmin() {

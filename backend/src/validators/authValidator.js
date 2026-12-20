@@ -66,6 +66,26 @@ export function validateRegister(body) {
     );
 }
 
+// PUT /api/auth/me. newPassword is optional: leave it out to keep the old one.
+// The controller checks that currentPassword is the right one.
+export function validateProfileUpdate(body) {
+    const { name, email, currentPassword, newPassword } = body ?? {};
+    if (typeof name !== "string" || typeof email !== "string") {
+        return "Name and email are required";
+    }
+    if (currentPassword !== undefined && typeof currentPassword !== "string") {
+        return "Current password is not valid";
+    }
+    if (newPassword !== undefined && typeof newPassword !== "string") {
+        return "New password is not valid";
+    }
+    return (
+        validateName(name) ??
+        validateEmail(email) ??
+        (newPassword === undefined ? null : validatePassword(newPassword))
+    );
+}
+
 export function validateLogin(body) {
     const { email, password } = body ?? {};
     if (

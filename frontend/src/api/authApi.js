@@ -24,7 +24,7 @@ export function loginUser({ email, password }) {
 }
 
 export function getCurrentUser() {
-  return apiRequest("/auth/me", { method: "POST" });
+  return apiRequest("/auth/me");
 }
 
 export function logoutUser() {

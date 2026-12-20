@@ -4,6 +4,7 @@ import {
     validateRegister,
     validateLogin,
     validateProfilePicture,
+    validateProfileUpdate,
 } from "../validators/authValidator.js";
 import {
     signToken,
@@ -16,7 +17,23 @@ import {
     findByEmail,
     findById,
     updateProfilePicture,
+    findPasswordHash,
+    updateUser,
+    deleteUser,
+    countAdmins,
 } from "../models/userModel.js";
+import { ROLES } from "../constants/roles.js";
+
+// Changing the email or password, or deleting the account, needs the current password
+async function checkCurrentPassword(userId, password) {
+    if (typeof password !== "string" || !password) {
+        throw new AppError("Current password is required", 400);
+    }
+    const hash = await findPasswordHash(userId);
+    if (!hash || !(await bcrypt.compare(password, hash))) {
+        throw new AppError("Current password is incorrect", 403);
+    }
+}
 
 // POST /api/auth/register
 export async function register(req, res) {
@@ -64,13 +81,58 @@ export async function login(req, res) {
     });
 }
 
-// POST /api/auth/me  (protected)
+// GET /api/auth/me  (protected)
 export async function me(req, res) {
     const user = await findById(req.userId);
     if (!user) {
         throw new AppError("User no longer exists", 401);
     }
     res.json({ user });
+}
+
+// PUT /api/auth/me  { name, email, currentPassword?, newPassword? }  (protected)
+// Your role can not be changed here, only an admin can do that
+export async function updateMe(req, res) {
+    const current = await findById(req.userId);
+    if (!current) {
+        throw new AppError("User no longer exists", 401);
+    }
+    const error = validateProfileUpdate(req.body);
+    if (error) {
+        throw new AppError(error, 400);
+    }
+    const { currentPassword, newPassword } = req.body;
+    const name = req.body.name.trim();
+    const email = req.body.email.trim().toLowerCase();
+    const emailChanged = email !== current.email;
+
+    if (emailChanged || newPassword !== undefined) {
+        await checkCurrentPassword(current.id, currentPassword);
+    }
+    if (emailChanged && (await findByEmail(email))) {
+        throw new AppError("Email already registered", 409);
+    }
+    const passwordHash = newPassword === undefined ? null : await bcrypt.hash(newPassword, 10);
+    const user = await updateUser(current.id, { name, email, passwordHash });
+    res.json({
+        message: newPassword === undefined ? "Profile updated" : "Password changed",
+        user,
+    });
+}
+
+// DELETE /api/auth/me  { "currentPassword": "..." }  (protected)
+export async function deleteMe(req, res) {
+    const current = await findById(req.userId);
+    if (!current) {
+        throw new AppError("User no longer exists", 401);
+    }
+    await checkCurrentPassword(current.id, req.body?.currentPassword);
+    if (current.role === ROLES.ADMIN && (await countAdmins()) === 1) {
+        throw new AppError("You are the only admin. Make someone else an admin first", 409);
+    }
+    await deleteUser(current.id);
+    res.clearCookie(COOKIE_NAME, clearCookieOptions);
+    res.json({ message: "Your account was deleted" });
 }
 
 // PUT /api/auth/me/picture  { "profilePicture": "data:image/png;base64,..." }  (protected)

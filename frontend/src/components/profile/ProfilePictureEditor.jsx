@@ -1,0 +1,75 @@
+import { useState } from "react";
+import Alert from "../ui/Alert";
+import ProfilePictureInput from "../auth/ProfilePictureInput";
+import { fileToDataUrl } from "../../utils/fileToDataUrl";
+import { profilePictureError } from "../../validators/authValidator";
+import { updateProfilePicture } from "../../api/authApi";
+import { useAuth } from "../../context/authContext";
+
+// Changes the logged-in user's picture and saves it straight away.
+// Used in the dashboard's "Your account" box.
+// Students and instructors must have a picture; admins can remove theirs.
+export default function ProfilePictureEditor({ user, size }) {
+  const { updateUser } = useAuth();
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+  const [saving, setSaving] = useState(false);
+  const isAdmin = user.role === "admin";
+  const missingPicture = !user.profile_picture && !isAdmin;
+
+  async function savePicture(getPicture) {
+    setSaving(true);
+    setError("");
+    setMessage("");
+    try {
+      const data = await updateProfilePicture(await getPicture());
+      updateUser(data.user);
+      setMessage(data.message);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  function handlePictureChange(file) {
+    // The file picker was closed without choosing anything
+    if (!file) return;
+    const fileError = profilePictureError(file, user.role);
+    if (fileError) {
+      setMessage("");
+      setError(fileError);
+      return;
+    }
+    savePicture(() => fileToDataUrl(file));
+  }
+
+  return (
+    <div className="flex flex-col gap-3">
+      {missingPicture && (
+        <Alert>Please add a profile picture. It is required for students and teachers.</Alert>
+      )}
+      <ProfilePictureInput
+        id="profile-picture"
+        name={user.name}
+        preview={user.profile_picture}
+        onChange={handlePictureChange}
+        optional={isAdmin}
+        size={size}
+      />
+      {isAdmin && user.profile_picture && (
+        <button
+          type="button"
+          disabled={saving}
+          onClick={() => savePicture(() => null)}
+          className="w-fit text-[13px] font-semibold text-red-600 hover:underline disabled:opacity-60"
+        >
+          Remove picture
+        </button>
+      )}
+      {saving && <p className="text-[13px] text-slate-500">Saving picture…</p>}
+      <Alert type="success">{message}</Alert>
+      <Alert>{error}</Alert>
+    </div>
+  );
+}

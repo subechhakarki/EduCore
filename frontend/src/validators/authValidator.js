@@ -40,6 +40,19 @@ function passwordError(password) {
   return null;
 }
 
+// Profile pictures: required for students and instructors, optional for admins.
+// The backend checks the same types and size again.
+export const PICTURE_TYPES = ["image/png", "image/jpeg", "image/webp"];
+export const PICTURE_ACCEPT = PICTURE_TYPES.join(",");
+export const MAX_PICTURE_BYTES = 1024 * 1024; // 1 MB
+
+export function profilePictureError(file, role = "student") {
+  if (!file) return role === "admin" ? null : "Profile picture is required";
+  if (!PICTURE_TYPES.includes(file.type)) return "Choose a PNG, JPG or WEBP image";
+  if (file.size > MAX_PICTURE_BYTES) return "Picture must be 1 MB or smaller";
+  return null;
+}
+
 // Removes the keys that have no error
 function clean(errors) {
   return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
@@ -52,8 +65,10 @@ export function validateLogin({ email, password }) {
   });
 }
 
-export function validateRegister({ name, email, password, confirmPassword, agreeTerms }) {
+// New accounts are always students, so the picture is required here
+export function validateRegister({ name, email, password, confirmPassword, agreeTerms, profilePicture }) {
   return clean({
+    profilePicture: profilePictureError(profilePicture, "student"),
     name: nameError(name),
     email: emailError(email),
     password: passwordError(password),

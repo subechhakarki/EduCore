@@ -31,7 +31,8 @@ export default function AuthProvider({ children }) {
   }
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    // updateUser: replace the stored user after a profile change (e.g. new picture)
+    <AuthContext.Provider value={{ user, loading, login, logout, updateUser: setUser }}>
       {children}
     </AuthContext.Provider>
   );

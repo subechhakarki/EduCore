@@ -6,10 +6,12 @@ import PasswordInput from "../../components/ui/PasswordInput";
 import Button from "../../components/ui/Button";
 import Alert from "../../components/ui/Alert";
 import PasswordRules from "../../components/auth/PasswordRules";
+import ProfilePictureInput from "../../components/auth/ProfilePictureInput";
 import { validateRegister } from "../../validators/authValidator";
 import { registerUser } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
 import { dashboardPath } from "../../utils/roles";
+import { fileToDataUrl } from "../../utils/fileToDataUrl";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -18,7 +20,9 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     agreeTerms: false,
+    profilePicture: null,
   });
+  const [picturePreview, setPicturePreview] = useState("");
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -39,6 +43,15 @@ export default function Register() {
     if (triedSubmit) setErrors(validateRegister(next));
   }
 
+  // Shows the picked picture right away (only if it is a valid image)
+  async function handlePictureChange(file) {
+    const next = { ...form, profilePicture: file };
+    setForm(next);
+    if (triedSubmit) setErrors(validateRegister(next));
+    const valid = file && !validateRegister(next).profilePicture;
+    setPicturePreview(valid ? await fileToDataUrl(file).catch(() => "") : "");
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
@@ -53,6 +66,7 @@ export default function Register() {
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
+        profilePicture: picturePreview || (await fileToDataUrl(form.profilePicture)),
       });
       navigate("/login", {
         state: { registered: "Account created. Log in with your new email and password." },
@@ -83,6 +97,12 @@ export default function Register() {
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <Alert>{serverError}</Alert>
+        <ProfilePictureInput
+          name={form.name}
+          preview={picturePreview}
+          onChange={handlePictureChange}
+          error={errors.profilePicture}
+        />
         <Input
           id="name"
           name="name"

@@ -1,10 +1,18 @@
 import { apiRequest } from "./client";
 
 // Matches backend/src/routes/authRoutes.js
-export function registerUser({ name, email, password }) {
+export function registerUser({ name, email, password, profilePicture }) {
   return apiRequest("/auth/register", {
     method: "POST",
-    body: { name, email, password },
+    body: { name, email, password, profilePicture },
+  });
+}
+
+// profilePicture is a data URL, or null to remove it (admins only)
+export function updateProfilePicture(profilePicture) {
+  return apiRequest("/auth/me/picture", {
+    method: "PUT",
+    body: { profilePicture },
   });
 }
 

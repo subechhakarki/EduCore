@@ -3,6 +3,7 @@ import Panel from "./Panel";
 import RoleBadge from "./RoleBadge";
 import EmptyState from "./EmptyState";
 import Alert from "../ui/Alert";
+import Avatar from "../ui/Avatar";
 import { SearchIcon, UsersIcon } from "../ui/Icons";
 import { getUsers, updateUserRole } from "../../api/usersApi";
 import { formatDateTime } from "../../utils/formatDate";
@@ -118,11 +119,16 @@ export default function ManageUsers({ currentUser }) {
                 return (
                   <tr key={u.id}>
                     <td className="px-4 py-3">
-                      <p className="font-semibold text-slate-900">
-                        {u.name}{" "}
-                        {isMe && <span className="text-xs font-normal text-slate-500">(you)</span>}
-                      </p>
-                      <p className="text-xs text-slate-500">{u.email}</p>
+                      <div className="flex items-center gap-3">
+                        <Avatar name={u.name} src={u.profile_picture} />
+                        <div className="min-w-0">
+                          <p className="font-semibold text-slate-900">
+                            {u.name}{" "}
+                            {isMe && <span className="text-xs font-normal text-slate-500">(you)</span>}
+                          </p>
+                          <p className="text-xs text-slate-500">{u.email}</p>
+                        </div>
+                      </div>
                     </td>
                     <td className="px-4 py-3">
                       {isMe ? (

@@ -105,6 +105,13 @@ export const AwardIcon = ({ size = 18 }) => (
   </svg>
 );
 
+export const UserIcon = ({ size = 16 }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
+    <circle cx="12" cy="8" r="4" />
+    <path d="M4 21a8 8 0 0 1 16 0" />
+  </svg>
+);
+
 export const UsersIcon = ({ size = 18 }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" {...base}>
     <circle cx="9" cy="8" r="3.5" />

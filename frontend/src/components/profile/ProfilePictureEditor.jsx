@@ -7,7 +7,7 @@ import { updateProfilePicture } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
 
 // Changes the logged-in user's picture and saves it straight away.
-// Used in the dashboard's "Your account" box.
+// Used on the My profile page and in the dashboard's "Your account" box.
 // Students and instructors must have a picture; admins can remove theirs.
 export default function ProfilePictureEditor({ user, size }) {
   const { updateUser } = useAuth();

@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import Panel from "./Panel";
 import RoleBadge from "./RoleBadge";
 import ProfilePictureEditor from "../profile/ProfilePictureEditor";
@@ -13,7 +14,14 @@ export default function ProfileCard({ user }) {
   ];
 
   return (
-    <Panel title="Your account">
+    <Panel
+      title="Your account"
+      action={
+        <Link to="/profile" className="text-[13px] font-semibold text-brand-600 hover:underline">
+          Edit profile
+        </Link>
+      }
+    >
       <div className="mb-4">
         <ProfilePictureEditor user={user} />
       </div>

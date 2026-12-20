@@ -13,6 +13,7 @@ import {
   MegaphoneIcon,
   MenuIcon,
   SearchIcon,
+  UserIcon,
 } from "../ui/Icons";
 import { useAuth } from "../../context/authContext";
 import { ROLE_LABELS, dashboardPath, isStaff } from "../../utils/roles";
@@ -156,6 +157,13 @@ export default function Navbar() {
                   >
                     <GridIcon /> Dashboard
                   </Link>
+                  <Link
+                    to="/profile"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                  >
+                    <UserIcon /> My profile
+                  </Link>
                   {isStaff(user) && (
                     <Link
                       to="/dashboard/courses"
@@ -220,6 +228,15 @@ text-slate-700 hover:bg-slate-100 md:hidden"
                 {item.label}
               </Link>
             ))}
+            {user && (
+              <Link
+                to="/profile"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-md border-t border-slate-200 px-3 py-3 font-semibold text-slate-800 hover:bg-slate-100"
+              >
+                <Avatar name={user.name} src={user.profile_picture} size="sm" /> My profile
+              </Link>
+            )}
             {user ? (
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Button as={Link} to={dashboardPath(user.role)} onClick={() => setOpen(false)}>

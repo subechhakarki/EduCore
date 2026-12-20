@@ -14,6 +14,7 @@ import TeacherDashboard from "./pages/dashboard/TeacherDashboard";
 import ManageCourses from "./pages/dashboard/ManageCourses";
 import CourseEditor from "./pages/dashboard/CourseEditor";
 import Announcements from "./pages/dashboard/Announcements";
+import Profile from "./pages/profile/Profile";
 import { STAFF_ROLES } from "./utils/roles";
 
 export default function App() {
@@ -31,6 +32,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<DashboardRedirect />} />
           <Route path="/dashboard/announcements" element={<Announcements />} />
+          <Route path="/profile" element={<Profile />} />
         </Route>
 
         {/* Students only */}

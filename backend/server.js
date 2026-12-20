@@ -12,7 +12,8 @@ import { initDb } from "./src/config/initDb.js";
 const app = express();
 const PORT = 8000;
 
-app.use(express.json());
+// Bigger limit so a profile picture (up to 1 MB, sent as base64) fits
+app.use(express.json({ limit: "2mb" }));
 app.use(cookieParser());
 app.use(logger);
 

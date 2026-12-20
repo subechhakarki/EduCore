@@ -22,7 +22,7 @@ export async function register(req, res) {
         throw new AppError("Email already registered", 409);
     }
     const passwordHash = await bcrypt.hash(req.body.password, 10);
-    const user = await createUser(name, email, passwordHash);
+    const user = await createUser(name, email, passwordHash, req.body.profilePicture);
     res.status(201).json({ message: "Registered successfully", user });
 }
 
@@ -49,6 +49,7 @@ export async function login(req, res) {
             name: user.name,
             email: user.email,
             role: user.role,
+            profile_picture: user.profile_picture,
             created_at: user.created_at,
         },
     });

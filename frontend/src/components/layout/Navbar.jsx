@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
+import Avatar from "../ui/Avatar";
 import {
   BookIcon,
   ChevronDown,
@@ -52,15 +53,6 @@ outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15"
       />
     </form>
   );
-}
-
-function initials(name) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
 }
 
 export default function Navbar() {
@@ -145,9 +137,7 @@ export default function Navbar() {
                 aria-label="Account menu"
                 className="inline-flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-slate-100"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
-                  {initials(user.name)}
-                </span>
+                <Avatar name={user.name} src={user.profile_picture} size="sm" />
                 <ChevronDown />
               </button>
               {userMenuOpen && (

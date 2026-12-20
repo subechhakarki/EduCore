@@ -1,13 +1,22 @@
 import bcrypt from "bcryptjs";
 import { AppError } from "../utils/AppError.js";
-import { validateRegister, validateLogin } from "../validators/authValidator.js";
+import {
+    validateRegister,
+    validateLogin,
+    validateProfilePicture,
+} from "../validators/authValidator.js";
 import {
     signToken,
     COOKIE_NAME,
     cookieOptions,
     clearCookieOptions,
 } from "../utils/token.js";
-import { createUser, findByEmail, findById } from "../models/userModel.js";
+import {
+    createUser,
+    findByEmail,
+    findById,
+    updateProfilePicture,
+} from "../models/userModel.js";
 
 // POST /api/auth/register
 export async function register(req, res) {
@@ -62,6 +71,25 @@ export async function me(req, res) {
         throw new AppError("User no longer exists", 401);
     }
     res.json({ user });
+}
+
+// PUT /api/auth/me/picture  { "profilePicture": "data:image/png;base64,..." }  (protected)
+// Students and instructors must keep a picture; admins may remove theirs (null)
+export async function changeProfilePicture(req, res) {
+    const current = await findById(req.userId);
+    if (!current) {
+        throw new AppError("User no longer exists", 401);
+    }
+    const picture = req.body?.profilePicture ?? null;
+    const error = validateProfilePicture(picture, current.role);
+    if (error) {
+        throw new AppError(error, 400);
+    }
+    const user = await updateProfilePicture(current.id, picture || null);
+    res.json({
+        message: picture ? "Profile picture updated" : "Profile picture removed",
+        user,
+    });
 }
 
 // POST /api/auth/logout

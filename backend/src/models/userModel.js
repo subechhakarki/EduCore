@@ -48,6 +48,15 @@ RETURNING ${PUBLIC_COLUMNS}`,
     return result.rows[0];
 }
 
+// Set or remove (null) a user's profile picture
+export async function updateProfilePicture(id, profilePicture) {
+    const result = await pool.query(
+        `UPDATE users SET profile_picture = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+        [profilePicture, id],
+    );
+    return result.rows[0];
+}
+
 // Default admin so someone can log in and manage roles.
 // Change these in .env (ADMIN_EMAIL, ADMIN_PASSWORD, ADMIN_NAME).
 export async function seedDefaultAdmin() {

@@ -100,7 +100,7 @@ export default function CourseDetails() {
               </Alert>
             )}
             <Panel title="About this course">
-              <p className="text-[15px] leading-relaxed whitespace-pre-line text-slate-700">
+              <p className="text-[0.9375rem] leading-relaxed whitespace-pre-line text-slate-700">
                 {course.description}
               </p>
             </Panel>
@@ -111,7 +111,7 @@ export default function CourseDetails() {
                 isOwner && (
                   <Link
                     to="/dashboard/announcements"
-                    className="text-[13px] font-semibold text-brand-600 hover:underline"
+                    className="text-[0.8125rem] font-semibold text-brand-600 hover:underline"
                   >
                     Post one
                   </Link>

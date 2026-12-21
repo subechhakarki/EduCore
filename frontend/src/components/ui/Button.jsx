@@ -18,7 +18,7 @@ export default function Button({
     <Component
       type={Component === "button" ? type ?? "button" : type}
       className={`inline-flex min-h-10 items-center justify-center gap-2 rounded-md px-4
-text-[15px] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed
+text-[0.9375rem] font-semibold whitespace-nowrap transition-colors disabled:cursor-not-allowed
 disabled:opacity-60 ${variants[variant] ?? variants.primary} ${className}`}
       {...props}
     >

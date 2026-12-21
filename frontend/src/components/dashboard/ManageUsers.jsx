@@ -59,7 +59,7 @@ export default function ManageUsers({ currentUser }) {
   return (
     <Panel
       title="Manage users"
-      action={<span className="text-[13px] text-slate-500">{users.length} shown</span>}
+      action={<span className="text-[0.8125rem] text-slate-500">{users.length} shown</span>}
     >
       <form
         role="search"
@@ -105,7 +105,7 @@ export default function ManageUsers({ currentUser }) {
         <EmptyState icon={<UsersIcon />} title="No users match your search" />
       ) : (
         <div className="overflow-x-auto rounded-md border border-slate-200">
-          <table className="w-full min-w-[560px] text-left text-sm">
+          <table className="w-full min-w-[35rem] text-left text-sm">
             <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
               <tr>
                 <th className="px-4 py-2.5 font-semibold">User</th>

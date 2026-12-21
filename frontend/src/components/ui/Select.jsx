@@ -8,7 +8,7 @@ export default function Select({ label, id, error, options, placeholder, classNa
       <select
         id={id}
         aria-invalid={error ? "true" : "false"}
-        className={`h-10 w-full cursor-pointer rounded-md border bg-white px-3 text-[14.5px]
+        className={`h-10 w-full cursor-pointer rounded-md border bg-white px-3 text-[0.90625rem]
 text-slate-900 outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 ${
           error ? "border-red-500" : "border-slate-300"
         } ${className}`}
@@ -21,7 +21,7 @@ text-slate-900 outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand
           </option>
         ))}
       </select>
-      {error && <p className="text-[12.5px] text-red-600">{error}</p>}
+      {error && <p className="text-[0.78125rem] text-red-600">{error}</p>}
     </div>
   );
 }

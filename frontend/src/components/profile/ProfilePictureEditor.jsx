@@ -62,12 +62,12 @@ export default function ProfilePictureEditor({ user, size }) {
           type="button"
           disabled={saving}
           onClick={() => savePicture(() => null)}
-          className="w-fit text-[13px] font-semibold text-red-600 hover:underline disabled:opacity-60"
+          className="w-fit text-[0.8125rem] font-semibold text-red-600 hover:underline disabled:opacity-60"
         >
           Remove picture
         </button>
       )}
-      {saving && <p className="text-[13px] text-slate-500">Saving picture…</p>}
+      {saving && <p className="text-[0.8125rem] text-slate-500">Saving picture…</p>}
       <Alert type="success">{message}</Alert>
       <Alert>{error}</Alert>
     </div>

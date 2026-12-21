@@ -11,7 +11,7 @@ export default function Logo({ light = false }) {
         light ? "text-white" : "text-slate-900"
       }`}
     >
-      <img src={light ? logoWhite : logo} alt="" className="h-[30px] w-[30px]" />
+      <img src={light ? logoWhite : logo} alt="" className="h-[1.875rem] w-[1.875rem]" />
       <span>
         Edu<span className={light ? "" : "text-brand-600"}>Core</span>
       </span>

@@ -76,7 +76,7 @@ export default function TeacherDashboard() {
           <Panel
             title={isAdmin ? "All courses" : "Your courses"}
             action={
-              <Link to="/dashboard/courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/courses" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 Manage courses
               </Link>
             }
@@ -131,15 +131,15 @@ export default function TeacherDashboard() {
                       className="block rounded-md border border-slate-200 px-3 py-2.5 hover:border-brand-600"
                     >
                       <p className="text-sm font-semibold text-brand-700">{action.label}</p>
-                      <p className="text-[12.5px] text-slate-500">{action.text}</p>
+                      <p className="text-[0.78125rem] text-slate-500">{action.text}</p>
                     </Link>
                   ) : (
                     <div className="rounded-md border border-slate-200 px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-900">{action.label}</p>
-                        <span className="text-[11px] font-medium text-slate-400">Coming soon</span>
+                        <span className="text-[0.6875rem] font-medium text-slate-400">Coming soon</span>
                       </div>
-                      <p className="text-[12.5px] text-slate-500">{action.text}</p>
+                      <p className="text-[0.78125rem] text-slate-500">{action.text}</p>
                     </div>
                   )}
                 </li>
@@ -149,7 +149,7 @@ export default function TeacherDashboard() {
           <Panel
             title="Latest announcements"
             action={
-              <Link to="/dashboard/announcements" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/announcements" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 See all
               </Link>
             }

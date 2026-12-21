@@ -148,7 +148,7 @@ export default function Register() {
           error={errors.confirmPassword}
         />
         <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13.5px] text-slate-700">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[0.84375rem] text-slate-700">
             <input
               type="checkbox"
               name="agreeTerms"
@@ -170,13 +170,13 @@ export default function Register() {
             </span>
           </label>
           {errors.agreeTerms && (
-            <p className="mt-1.5 text-[12.5px] text-red-600">{errors.agreeTerms}</p>
+            <p className="mt-1.5 text-[0.78125rem] text-red-600">{errors.agreeTerms}</p>
           )}
         </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Creating account…" : "Create account"}
         </Button>
-        <p className="text-center text-[11.5px] text-slate-500">
+        <p className="text-center text-[0.71875rem] text-slate-500">
           New accounts start as students. An admin can change your role.
         </p>
       </form>

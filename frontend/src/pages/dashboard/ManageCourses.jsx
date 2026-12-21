@@ -88,7 +88,7 @@ export default function ManageCourses() {
           </EmptyState>
         ) : (
           <div className="overflow-x-auto rounded-md border border-slate-200">
-            <table className="w-full min-w-[720px] text-left text-sm">
+            <table className="w-full min-w-[45rem] text-left text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Course</th>
@@ -121,14 +121,14 @@ export default function ManageCourses() {
                       <div className="flex justify-end gap-1">
                         <Link
                           to={`/dashboard/courses/${c.id}/edit`}
-                          className="rounded-md px-2 py-1 text-[13px] font-semibold text-brand-600 hover:bg-brand-50"
+                          className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-brand-600 hover:bg-brand-50"
                         >
                           Edit
                         </Link>
                         <button
                           type="button"
                           onClick={() => setToDelete(c)}
-                          className="rounded-md px-2 py-1 text-[13px] font-semibold text-red-600 hover:bg-red-50"
+                          className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-red-600 hover:bg-red-50"
                         >
                           Delete
                         </button>

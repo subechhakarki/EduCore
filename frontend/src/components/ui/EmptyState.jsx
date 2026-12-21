@@ -8,7 +8,7 @@ export default function EmptyState({ icon, title, text, children }) {
         </span>
       )}
       <p className="text-sm font-semibold text-slate-800">{title}</p>
-      {text && <p className="mt-1 max-w-xs text-[13px] text-slate-500">{text}</p>}
+      {text && <p className="mt-1 max-w-xs text-[0.8125rem] text-slate-500">{text}</p>}
       {children && <div className="mt-4">{children}</div>}
     </div>
   );

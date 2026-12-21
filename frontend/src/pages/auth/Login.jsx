@@ -94,7 +94,7 @@ export default function Login() {
           onChange={handleChange}
           error={errors.password}
           labelAction={
-            <a href="#" className="text-[12.5px] font-semibold text-brand-600">
+            <a href="#" className="text-[0.78125rem] font-semibold text-brand-600">
               Forgot password?
             </a>
           }

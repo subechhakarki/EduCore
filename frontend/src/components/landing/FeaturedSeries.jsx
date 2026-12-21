@@ -4,14 +4,14 @@ import banner from "../../assets/series-banner.jpg";
 
 export default function FeaturedSeries() {
   return (
-    <article className="w-full max-w-[490px] overflow-hidden rounded-lg border-t-4 border-brand-600 bg-white text-slate-900 shadow-2xl lg:justify-self-end">
+    <article className="w-full max-w-[30.625rem] overflow-hidden rounded-lg border-t-4 border-brand-600 bg-white text-slate-900 shadow-2xl lg:justify-self-end">
       <img
         src={banner}
         alt="Illustration of web design, coding and launching a website"
-        className="h-[136px] w-full object-cover"
+        className="h-[8.5rem] w-full object-cover"
       />
       <div className="p-5">
-        <div className="flex items-center gap-2.5 text-[12.5px] text-slate-500">
+        <div className="flex items-center gap-2.5 text-[0.78125rem] text-slate-500">
           <span className="rounded-full bg-brand-100 px-2.5 py-0.5 text-xs font-semibold text-brand-800">
             Series
           </span>
@@ -22,7 +22,7 @@ export default function FeaturedSeries() {
           {featuredSeries.courses.map((course, index) => (
             <li key={course} className="flex items-center gap-3 text-sm">
               <span
-                className={`grid h-[22px] w-[22px] place-items-center rounded-full text-xs font-bold ${
+                className={`grid h-[1.375rem] w-[1.375rem] place-items-center rounded-full text-xs font-bold ${
                   index === 0 ? "bg-brand-600 text-white" : "bg-brand-50 text-brand-600"
                 }`}
               >

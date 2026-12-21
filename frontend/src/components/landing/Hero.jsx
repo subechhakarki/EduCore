@@ -17,12 +17,12 @@ export default function Hero({ onSearch }) {
       className="overflow-hidden bg-brand-900 bg-cover bg-center text-white"
       style={{ backgroundImage: `url("${pattern}")` }}
     >
-      <Container className="grid items-center gap-10 py-12 sm:py-16 lg:min-h-[500px] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+      <Container className="grid items-center gap-10 py-12 sm:py-16 lg:min-h-[31.25rem] lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
         <div className="min-w-0">
           <a
             href="#courses"
             className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10
-px-3 py-1 text-[12.5px] font-medium hover:bg-white/20 max-w-full"
+px-3 py-1 text-[0.78125rem] font-medium hover:bg-white/20 max-w-full"
           >
             <SparkIcon />
             <span className="truncate">Featured series · Full-Stack Web Development</span>
@@ -42,7 +42,7 @@ px-3 py-1 text-[12.5px] font-medium hover:bg-white/20 max-w-full"
           <form
             role="search"
             onSubmit={handleSubmit}
-            className="mt-8 flex max-w-[530px] items-center rounded-lg bg-white p-1.5 shadow-xl"
+            className="mt-8 flex max-w-[33.125rem] items-center rounded-lg bg-white p-1.5 shadow-xl"
           >
             <span className="mx-3 text-slate-500">
               <SearchIcon size={18} />

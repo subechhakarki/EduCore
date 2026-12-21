@@ -17,7 +17,7 @@ export default function ProfileCard({ user }) {
     <Panel
       title="Your account"
       action={
-        <Link to="/profile" className="text-[13px] font-semibold text-brand-600 hover:underline">
+        <Link to="/profile" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
           Edit profile
         </Link>
       }

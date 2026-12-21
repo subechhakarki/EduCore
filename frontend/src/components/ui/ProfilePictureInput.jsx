@@ -52,7 +52,7 @@ export default function ProfilePictureInput({
           className="sr-only"
         />
       </div>
-      {error && <p className="text-[12.5px] text-red-600">{error}</p>}
+      {error && <p className="text-[0.78125rem] text-red-600">{error}</p>}
     </div>
   );
 }

@@ -51,7 +51,7 @@ export default function StudentDashboard() {
           <Panel
             title="Continue learning"
             action={
-              <Link to="/courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/courses" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 Browse more
               </Link>
             }
@@ -84,7 +84,7 @@ export default function StudentDashboard() {
           <Panel
             title="Announcements"
             action={
-              <Link to="/dashboard/announcements" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/announcements" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 See all
               </Link>
             }

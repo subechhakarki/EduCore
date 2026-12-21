@@ -67,7 +67,7 @@ export default function CourseCatalog() {
           <form
             role="search"
             onSubmit={handleSearch}
-            className="mt-6 flex max-w-[530px] items-center rounded-lg bg-white p-1.5 shadow-xl"
+            className="mt-6 flex max-w-[33.125rem] items-center rounded-lg bg-white p-1.5 shadow-xl"
           >
             <span className="mx-3 text-slate-500">
               <SearchIcon size={18} />

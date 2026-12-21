@@ -8,7 +8,7 @@ export default function CourseFilters({ groups, filters, onToggle, onClear }) {
           {group.options.map((option) => (
             <label
               key={option.value}
-              className="grid cursor-pointer grid-cols-[16px_1fr_auto] items-start gap-2.5 py-1 text-sm text-slate-600"
+              className="grid cursor-pointer grid-cols-[1rem_1fr_auto] items-start gap-2.5 py-1 text-sm text-slate-600"
             >
               <input
                 type="checkbox"

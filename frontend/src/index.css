@@ -18,6 +18,19 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Sizes are in rem, so a bigger base size makes the whole design grow
+   on large monitors instead of leaving empty sides */
+@media (min-width: 1800px) {
+  html {
+    font-size: 20px;
+  }
+}
+@media (min-width: 2400px) {
+  html {
+    font-size: 25px;
+  }
+}
+
 body {
   -webkit-font-smoothing: antialiased;
 }

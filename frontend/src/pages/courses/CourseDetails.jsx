@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import Container from "../../components/layout/Container";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import StatusLabel from "../../components/courses/StatusLabel";
 import Button from "../../components/ui/Button";

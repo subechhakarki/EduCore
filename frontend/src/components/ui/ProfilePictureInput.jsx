@@ -1,5 +1,5 @@
 import { useRef } from "react";
-import Avatar from "../ui/Avatar";
+import Avatar from "./Avatar";
 import { PICTURE_ACCEPT } from "../../validators/authValidator";
 
 // Round preview plus a button that opens the file picker

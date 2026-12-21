@@ -5,7 +5,7 @@ import DashboardShell from "../../components/dashboard/DashboardShell";
 import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import StatCard from "../../components/dashboard/StatCard";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
 import ManageUsers from "../../components/dashboard/ManageUsers";
 import StatusLabel from "../../components/courses/StatusLabel";

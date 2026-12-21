@@ -6,7 +6,7 @@ import PasswordInput from "../../components/ui/PasswordInput";
 import Button from "../../components/ui/Button";
 import Alert from "../../components/ui/Alert";
 import PasswordRules from "../../components/auth/PasswordRules";
-import ProfilePictureInput from "../../components/auth/ProfilePictureInput";
+import ProfilePictureInput from "../../components/ui/ProfilePictureInput";
 import { validateRegister } from "../../validators/authValidator";
 import { registerUser } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";

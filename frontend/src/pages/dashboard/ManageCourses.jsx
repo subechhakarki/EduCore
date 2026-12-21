@@ -4,7 +4,7 @@ import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import StatusLabel from "../../components/courses/StatusLabel";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Button from "../../components/ui/Button";

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import Panel from "./Panel";
 import RoleBadge from "./RoleBadge";
-import EmptyState from "./EmptyState";
+import EmptyState from "../ui/EmptyState";
 import Alert from "../ui/Alert";
 import Avatar from "../ui/Avatar";
 import { SearchIcon, UsersIcon } from "../ui/Icons";

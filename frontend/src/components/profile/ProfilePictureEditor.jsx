@@ -1,6 +1,6 @@
 import { useState } from "react";
 import Alert from "../ui/Alert";
-import ProfilePictureInput from "../auth/ProfilePictureInput";
+import ProfilePictureInput from "../ui/ProfilePictureInput";
 import { fileToDataUrl } from "../../utils/fileToDataUrl";
 import { profilePictureError } from "../../validators/authValidator";
 import { updateProfilePicture } from "../../api/authApi";

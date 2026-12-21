@@ -3,7 +3,7 @@ import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import AnnouncementForm from "../../components/announcements/AnnouncementForm";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";

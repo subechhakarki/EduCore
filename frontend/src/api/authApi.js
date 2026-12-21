@@ -27,6 +27,15 @@ export function getCurrentUser() {
   return apiRequest("/auth/me");
 }
 
+// currentPassword is needed to change the email or password.
+// Leave out newPassword to keep the old one.
+export function updateProfile({ name, email, currentPassword, newPassword }) {
+  return apiRequest("/auth/me", {
+    method: "PUT",
+    body: { name, email, currentPassword, newPassword },
+  });
+}
+
 export function logoutUser() {
   return apiRequest("/auth/logout", { method: "POST" });
 }

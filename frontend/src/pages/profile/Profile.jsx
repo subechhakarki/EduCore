@@ -1,12 +1,14 @@
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import RoleBadge from "../../components/dashboard/RoleBadge";
+import DetailsForm from "../../components/profile/DetailsForm";
+import PasswordForm from "../../components/profile/PasswordForm";
 import ProfilePictureEditor from "../../components/profile/ProfilePictureEditor";
 import ProfileSection from "../../components/profile/ProfileSection";
 import { useAuth } from "../../context/authContext";
 import { formatLongDate } from "../../utils/formatDate";
 
-// /profile -> any logged-in user can see their own account
+// /profile -> any logged-in user can see and edit their own account
 export default function Profile() {
   const { user } = useAuth();
 
@@ -27,6 +29,17 @@ export default function Profile() {
           text="Shown in the menu at the top and next to your name. A new picture is saved as soon as you choose it."
         >
           <ProfilePictureEditor user={user} size="xl" />
+        </ProfileSection>
+
+        <ProfileSection title="Your details" text="Your name and the email address you log in with.">
+          <DetailsForm user={user} />
+        </ProfileSection>
+
+        <ProfileSection
+          title="Password"
+          text="You need your current password to set a new one."
+        >
+          <PasswordForm user={user} />
         </ProfileSection>
       </div>
     </DashboardShell>

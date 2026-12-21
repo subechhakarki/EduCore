@@ -65,6 +65,31 @@ export function validateLogin({ email, password }) {
   });
 }
 
+// My profile: name and email. A new email also needs the current password.
+export function validateDetails({ name, email, currentPassword }, emailChanged) {
+  return clean({
+    name: nameError(name),
+    email: emailError(email),
+    currentPassword:
+      emailChanged && !currentPassword ? "Enter your current password to change your email" : null,
+  });
+}
+
+// My profile: change password
+export function validatePasswordChange({ currentPassword, newPassword, confirmPassword }) {
+  return clean({
+    currentPassword: currentPassword ? null : "Current password is required",
+    newPassword:
+      passwordError(newPassword) ??
+      (newPassword === currentPassword ? "Choose a password you are not using now" : null),
+    confirmPassword: !confirmPassword
+      ? "Please confirm your new password"
+      : confirmPassword !== newPassword
+        ? "Passwords do not match"
+        : null,
+  });
+}
+
 // New accounts are always students, so the picture is required here
 export function validateRegister({ name, email, password, confirmPassword, agreeTerms, profilePicture }) {
   return clean({

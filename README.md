@@ -11,6 +11,7 @@ EduCore is an online learning website we are building for our web development mo
 - Admins can change users' roles (student, teacher, admin)
 - Courses CRUD: teachers create, edit and delete their own courses
 - Announcements CRUD: teachers post, edit and delete announcements on their courses
+- My profile page: see and edit your name, email, password and picture, or delete your account
 - Role-based access control (RBAC) on every write route
 
 ## Built with
@@ -60,8 +61,14 @@ Roles: `student`, `instructor` (shown as Teacher) and `admin`. The `protect` mid
 | POST | /api/announcements | no | no | own courses only | any course |
 | PUT | /api/announcements/:id | no | no | own only | any |
 | DELETE | /api/announcements/:id | no | no | own only | any |
+| GET | /api/auth/me | no | own account | own account | own account |
+| PUT | /api/auth/me | no | own account | own account | own account |
+| PUT | /api/auth/me/picture | no | own account | own account | own account |
+| DELETE | /api/auth/me | no | own account | own account | own account (not the last admin) |
 | GET | /api/users | no | no | no | yes |
 | PATCH | /api/users/:id/role | no | no | no | yes |
+
+Changing your email or password and deleting your account also need your current password. A wrong one gets `403 Current password is incorrect`.
 
 Guests get `401 Not logged in`, the wrong role gets `403`, and a teacher touching someone else's course gets `403 You can only manage your own courses`.
 
@@ -78,6 +85,7 @@ Guests get `401 Not logged in`, the wrong role gets `403`, and a teacher touchin
 | `/dashboard/courses` | teachers, admins | Manage courses (list, edit, delete) |
 | `/dashboard/courses/new`, `/dashboard/courses/:id/edit` | teachers, admins | Create and edit a course |
 | `/dashboard/announcements` | logged-in users | Read announcements; teachers and admins also post, edit and delete |
+| `/profile` | logged-in users | See, edit or delete your own account |
 
 ## Folder structure
 
@@ -97,11 +105,11 @@ backend/
 frontend/src/
   api/                    fetch calls to the backend, one file per resource
   components/             reusable UI, grouped by feature
-    announcements/ auth/ courses/ dashboard/ landing/ layout/ ui/
+    announcements/ auth/ courses/ dashboard/ landing/ layout/ profile/ ui/
   constants/              course options
   context/                logged-in user (AuthProvider)
   pages/                  one file per route
-    auth/ courses/ dashboard/
+    auth/ courses/ dashboard/ profile/
   utils/                  dates, roles, course images
   validators/             form rules (same as the backend)
 ```

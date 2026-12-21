@@ -1,14 +1,16 @@
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import RoleBadge from "../../components/dashboard/RoleBadge";
+import DeleteAccount from "../../components/profile/DeleteAccount";
 import DetailsForm from "../../components/profile/DetailsForm";
 import PasswordForm from "../../components/profile/PasswordForm";
 import ProfilePictureEditor from "../../components/profile/ProfilePictureEditor";
 import ProfileSection from "../../components/profile/ProfileSection";
 import { useAuth } from "../../context/authContext";
 import { formatLongDate } from "../../utils/formatDate";
+import { isStaff } from "../../utils/roles";
 
-// /profile -> any logged-in user can see and edit their own account
+// /profile -> any logged-in user can see, edit or delete their own account
 export default function Profile() {
   const { user } = useAuth();
 
@@ -40,6 +42,17 @@ export default function Profile() {
           text="You need your current password to set a new one."
         >
           <PasswordForm user={user} />
+        </ProfileSection>
+
+        <ProfileSection
+          title="Delete account"
+          text={
+            isStaff(user)
+              ? "Removes your account for good, together with every course and announcement you created."
+              : "Removes your account and your details for good."
+          }
+        >
+          <DeleteAccount />
         </ProfileSection>
       </div>
     </DashboardShell>

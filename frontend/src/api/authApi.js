@@ -36,6 +36,10 @@ export function updateProfile({ name, email, currentPassword, newPassword }) {
   });
 }
 
+export function deleteAccount(currentPassword) {
+  return apiRequest("/auth/me", { method: "DELETE", body: { currentPassword } });
+}
+
 export function logoutUser() {
   return apiRequest("/auth/logout", { method: "POST" });
 }

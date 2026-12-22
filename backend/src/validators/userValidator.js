@@ -41,3 +41,17 @@ export function validateNewUser(body, file) {
         validateProfilePicture(file, role)
     );
 }
+
+// PUT /api/users/:id. The picture is only needed when the user has none yet.
+export function validateUserUpdate(body, file, hasPicture) {
+    const { name, email, role } = body ?? {};
+    if (typeof name !== "string" || typeof email !== "string") {
+        return "Name and email are required";
+    }
+    return (
+        validateName(name) ??
+        validateEmail(email) ??
+        (ALL_ROLES.includes(role) ? null : ROLE_ERROR) ??
+        (hasPicture && !file ? null : validateProfilePicture(file, role))
+    );
+}

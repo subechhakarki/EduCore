@@ -151,6 +151,17 @@ LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
     return { users: result.rows, total: count.rows[0].total };
 }
 
+// Admin: change a user's name, email, role and picture together
+export async function updateUserByAdmin(id, { name, email, role, profilePicture }) {
+    const result = await pool.query(
+        `UPDATE users SET name = $1, email = $2, role = $3, profile_picture = $4
+WHERE id = $5
+RETURNING ${PUBLIC_COLUMNS}`,
+        [name, email, role, profilePicture, id],
+    );
+    return result.rows[0];
+}
+
 // Admin: promote or demote a user
 export async function updateRole(id, role) {
     const result = await pool.query(

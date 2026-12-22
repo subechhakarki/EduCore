@@ -34,7 +34,7 @@ app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "7d", index: false }))
 // AUTH ROUTES
 app.use("/api/auth", authRoutes);
 
-// USER ROUTES (admin only)
+// USER ROUTES (CRUD, admin only)
 app.use("/api/users", userRoutes);
 
 // COURSE ROUTES (CRUD: anyone can read, teachers and admins can write)

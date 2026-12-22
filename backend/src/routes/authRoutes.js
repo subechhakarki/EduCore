@@ -9,10 +9,11 @@ import {
     changeProfilePicture,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
+import { uploadPicture } from "../middleware/upload.js";
 
 const router = Router();
 
-router.post("/register", register);
+router.post("/register", uploadPicture, register);
 router.post("/login", login);
 router.post("/logout", logout);
 
@@ -21,6 +22,6 @@ router.get("/me", protect, me);
 router.post("/me", protect, me); // old version of GET /me, kept for older Postman requests
 router.put("/me", protect, updateMe);
 router.delete("/me", protect, deleteMe);
-router.put("/me/picture", protect, changeProfilePicture);
+router.put("/me/picture", protect, uploadPicture, changeProfilePicture);
 
 export default router;

@@ -1,5 +1,7 @@
+import { pictureExtension } from "../utils/pictureFiles.js";
+
 // Register and login rules. The frontend uses the same rules in
-// frontend/src/utils/validators.js so the user sees errors before sending.
+// frontend/src/validators/authValidator.js so the user sees errors before sending.
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_REGEX = /^[A-Za-z][A-Za-z .'-]*$/;
 
@@ -30,27 +32,22 @@ export function validatePassword(password) {
     return null;
 }
 
-// Profile pictures come as a data URL: data:image/png;base64,....
-// Students and instructors must have one, admins can leave it empty.
-const PICTURE_REGEX = /^data:image\/(png|jpeg|webp);base64,([A-Za-z0-9+/]+={0,2})$/;
-export const MAX_PICTURE_BYTES = 1024 * 1024; // 1 MB
-
-export function validateProfilePicture(picture, role) {
-    if (picture === undefined || picture === null || picture === "") {
+// file is what multer puts in req.file (undefined when nothing was sent).
+// Students and instructors must have a picture, admins can leave it empty.
+// multer already checked the size and the type; this checks the real content.
+export function validateProfilePicture(file, role) {
+    if (!file) {
         return role === "admin" ? null : "Profile picture is required";
     }
-    if (typeof picture !== "string") return "Profile picture is not valid";
-    const match = PICTURE_REGEX.exec(picture);
-    if (!match) return "Profile picture must be a PNG, JPG or WEBP image";
-    const base64 = match[2];
-    const bytes = Math.floor((base64.length * 3) / 4) - (base64.endsWith("==") ? 2 : base64.endsWith("=") ? 1 : 0);
-    if (bytes > MAX_PICTURE_BYTES) return "Profile picture must be 1 MB or smaller";
+    if (!pictureExtension(file.buffer)) {
+        return "Profile picture must be a PNG, JPG or WEBP image";
+    }
     return null;
 }
 
 // Everyone who registers starts as a student, so the picture is required here
-export function validateRegister(body) {
-    const { name, email, password, profilePicture } = body ?? {};
+export function validateRegister(body, file) {
+    const { name, email, password } = body ?? {};
     if (
         typeof name !== "string" ||
         typeof email !== "string" ||
@@ -62,7 +59,7 @@ export function validateRegister(body) {
         validateName(name) ??
         validateEmail(email) ??
         validatePassword(password) ??
-        validateProfilePicture(profilePicture, "student")
+        validateProfilePicture(file, "student")
     );
 }
 

@@ -14,7 +14,7 @@ CHECK (role IN ('admin', 'instructor', 'student')),
 created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
-    // Added later: picture stored as a data URL (data:image/png;base64,...).
+    // Added later: public path of the picture (/uploads/profile-pictures/...).
     // Required for students and instructors, optional for admins.
     await pool.query(
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_picture TEXT",
@@ -38,12 +38,13 @@ export async function findById(id) {
     return result.rows[0];
 }
 
-export async function createUser(name, email, passwordHash, profilePicture) {
+// Sign-ups are always students. Admins can pick another role when they add a user.
+export async function createUser({ name, email, passwordHash, role = "student", profilePicture }) {
     const result = await pool.query(
-        `INSERT INTO users (name, email, password_hash, profile_picture)
-VALUES ($1, $2, $3, $4)
+        `INSERT INTO users (name, email, password_hash, role, profile_picture)
+VALUES ($1, $2, $3, $4, $5)
 RETURNING ${PUBLIC_COLUMNS}`,
-        [name, email, passwordHash, profilePicture],
+        [name, email, passwordHash, role, profilePicture],
     );
     return result.rows[0];
 }

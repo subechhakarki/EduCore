@@ -8,12 +8,12 @@ import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
 import { initDb } from "./src/config/initDb.js";
+import { UPLOADS_DIR } from "./src/config/uploads.js";
 
 const app = express();
 const PORT = 8000;
 
-// Bigger limit so a profile picture (up to 1 MB, sent as base64) fits
-app.use(express.json({ limit: "2mb" }));
+app.use(express.json());
 app.use(cookieParser());
 app.use(logger);
 
@@ -24,6 +24,9 @@ app.get("/api/health", (req, res) => {
         message: "server is healthy"
     });
 });
+
+// UPLOADED FILES (profile pictures)
+app.use("/uploads", express.static(UPLOADS_DIR, { maxAge: "7d", index: false }));
 
 // AUTH ROUTES
 app.use("/api/auth", authRoutes);

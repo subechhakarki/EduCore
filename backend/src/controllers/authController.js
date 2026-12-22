@@ -23,6 +23,7 @@ import {
     countAdmins,
 } from "../models/userModel.js";
 import { ROLES } from "../constants/roles.js";
+import { removePicture, savePicture } from "../utils/pictureFiles.js";
 
 // Changing the email or password, or deleting the account, needs the current password
 async function checkCurrentPassword(userId, password) {
@@ -35,9 +36,9 @@ async function checkCurrentPassword(userId, password) {
     }
 }
 
-// POST /api/auth/register
+// POST /api/auth/register  (form-data: name, email, password, profilePicture)
 export async function register(req, res) {
-    const error = validateRegister(req.body);
+    const error = validateRegister(req.body, req.file);
     if (error) {
         throw new AppError(error, 400);
     }
@@ -48,7 +49,8 @@ export async function register(req, res) {
         throw new AppError("Email already registered", 409);
     }
     const passwordHash = await bcrypt.hash(req.body.password, 10);
-    const user = await createUser(name, email, passwordHash, req.body.profilePicture);
+    const profilePicture = await savePicture(req.file.buffer);
+    const user = await createUser({ name, email, passwordHash, profilePicture });
     res.status(201).json({ message: "Registered successfully", user });
 }
 
@@ -131,27 +133,27 @@ export async function deleteMe(req, res) {
         throw new AppError("You are the only admin. Make someone else an admin first", 409);
     }
     await deleteUser(current.id);
+    await removePicture(current.profile_picture);
     res.clearCookie(COOKIE_NAME, clearCookieOptions);
     res.json({ message: "Your account was deleted" });
 }
 
-// PUT /api/auth/me/picture  { "profilePicture": "data:image/png;base64,..." }  (protected)
-// Students and instructors must keep a picture; admins may remove theirs (null)
+// PUT /api/auth/me/picture  (protected, form-data: profilePicture)
 export async function changeProfilePicture(req, res) {
     const current = await findById(req.userId);
     if (!current) {
         throw new AppError("User no longer exists", 401);
     }
-    const picture = req.body?.profilePicture ?? null;
-    const error = validateProfilePicture(picture, current.role);
+    if (!req.file) {
+        throw new AppError("Choose a picture to upload", 400);
+    }
+    const error = validateProfilePicture(req.file, current.role);
     if (error) {
         throw new AppError(error, 400);
     }
-    const user = await updateProfilePicture(current.id, picture || null);
-    res.json({
-        message: picture ? "Profile picture updated" : "Profile picture removed",
-        user,
-    });
+    const user = await updateProfilePicture(current.id, await savePicture(req.file.buffer));
+    await removePicture(current.profile_picture);
+    res.json({ message: "Profile picture updated", user });
 }
 
 // POST /api/auth/logout

@@ -10,12 +10,13 @@ import {
     deleteProfilePicture,
 } from "../controllers/authController.js";
 import { protect } from "../middleware/authMiddleware.js";
+import { loginLimiter } from "../middleware/rateLimiter.js";
 import { uploadPicture } from "../middleware/upload.js";
 
 const router = Router();
 
 router.post("/register", uploadPicture, register);
-router.post("/login", login);
+router.post("/login", loginLimiter, login);
 router.post("/logout", logout);
 
 // Your own account (any logged-in user)

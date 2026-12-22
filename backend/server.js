@@ -1,5 +1,6 @@
 import express from "express";
 import cookieParser from "cookie-parser";
+import helmet from "helmet";
 import authRoutes from "./src/routes/authRoutes.js";
 import userRoutes from "./src/routes/userRoutes.js";
 import courseRoutes from "./src/routes/courseRoutes.js";
@@ -13,6 +14,8 @@ import { UPLOADS_DIR } from "./src/config/uploads.js";
 const app = express();
 const PORT = 8000;
 
+// Security headers (hides "X-Powered-By", stops other sites from framing us, ...)
+app.use(helmet());
 app.use(express.json());
 app.use(cookieParser());
 app.use(logger);

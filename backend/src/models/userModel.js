@@ -123,12 +123,14 @@ VALUES ($1, $2, $3, 'admin')`,
     console.log(`Default admin created: ${email}`);
 }
 
-// Admin: list users, optionally filtered by a search word and a role
-export async function listUsers({ search, role } = {}) {
+// Admin: one page of users, optionally filtered by a search word and a role.
+// Also returns how many users match in total, so the page can show page numbers.
+export async function listUsers({ search, role, page, limit }) {
     const conditions = [];
     const values = [];
     if (search) {
-        values.push(`%${search}%`);
+        // % and _ mean "anything" in ILIKE, so escape them to search for the real character
+        values.push(`%${search.replace(/[\\%_]/g, "\\$&")}%`);
         conditions.push(`(name ILIKE $${values.length} OR email ILIKE $${values.length})`);
     }
     if (role) {
@@ -136,11 +138,17 @@ export async function listUsers({ search, role } = {}) {
         conditions.push(`role = $${values.length}`);
     }
     const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
+
+    const count = await pool.query(`SELECT COUNT(*)::int AS total FROM users ${where}`, values);
     const result = await pool.query(
-        `SELECT ${PUBLIC_COLUMNS} FROM users ${where} ORDER BY created_at DESC, id DESC`,
-        values,
+        `SELECT ${PUBLIC_COLUMNS},
+(SELECT COUNT(*)::int FROM courses c WHERE c.instructor_id = users.id) AS course_count
+FROM users ${where}
+ORDER BY created_at DESC, id DESC
+LIMIT $${values.length + 1} OFFSET $${values.length + 2}`,
+        [...values, limit, (page - 1) * limit],
     );
-    return result.rows;
+    return { users: result.rows, total: count.rows[0].total };
 }
 
 // Admin: promote or demote a user

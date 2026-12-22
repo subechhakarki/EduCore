@@ -1,19 +1,26 @@
 import { apiRequest } from "./client";
+import { toFormData } from "../utils/toFormData";
 
 // Matches backend/src/routes/authRoutes.js
+
+// profilePicture is the picked file
 export function registerUser({ name, email, password, profilePicture }) {
   return apiRequest("/auth/register", {
     method: "POST",
-    body: { name, email, password, profilePicture },
+    body: toFormData({ name, email, password, profilePicture }),
   });
 }
 
-// profilePicture is a data URL, or null to remove it (admins only)
 export function updateProfilePicture(profilePicture) {
   return apiRequest("/auth/me/picture", {
     method: "PUT",
-    body: { profilePicture },
+    body: toFormData({ profilePicture }),
   });
+}
+
+// Admins only, everyone else must keep a picture
+export function removeProfilePicture() {
+  return apiRequest("/auth/me/picture", { method: "DELETE" });
 }
 
 export function loginUser({ email, password }) {

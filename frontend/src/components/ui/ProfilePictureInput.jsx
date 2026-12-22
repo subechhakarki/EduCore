@@ -11,6 +11,7 @@ export default function ProfilePictureInput({
   onChange,
   error,
   optional = false,
+  disabled = false,
   size = "lg",
 }) {
   const inputRef = useRef(null);
@@ -31,8 +32,9 @@ export default function ProfilePictureInput({
         <div className="flex flex-col gap-1">
           <button
             type="button"
+            disabled={disabled}
             onClick={() => inputRef.current?.click()}
-            className="w-fit rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="w-fit rounded-md border border-slate-300 bg-white px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60"
           >
             {preview ? "Change picture" : "Choose picture"}
           </button>

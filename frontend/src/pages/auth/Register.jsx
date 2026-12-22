@@ -45,10 +45,12 @@ export default function Register() {
 
   // Shows the picked picture right away (only if it is a valid image)
   async function handlePictureChange(file) {
+    // The file picker was closed without choosing anything
+    if (!file) return;
     const next = { ...form, profilePicture: file };
     setForm(next);
     if (triedSubmit) setErrors(validateRegister(next));
-    const valid = file && !validateRegister(next).profilePicture;
+    const valid = !validateRegister(next).profilePicture;
     setPicturePreview(valid ? await fileToDataUrl(file).catch(() => "") : "");
   }
 
@@ -66,7 +68,7 @@ export default function Register() {
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
-        profilePicture: picturePreview || (await fileToDataUrl(form.profilePicture)),
+        profilePicture: form.profilePicture,
       });
       navigate("/login", {
         state: { registered: "Account created. Log in with your new email and password." },

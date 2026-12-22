@@ -1,9 +1,8 @@
 import { useState } from "react";
 import Alert from "../ui/Alert";
 import ProfilePictureInput from "../ui/ProfilePictureInput";
-import { fileToDataUrl } from "../../utils/fileToDataUrl";
 import { profilePictureError } from "../../validators/authValidator";
-import { updateProfilePicture } from "../../api/authApi";
+import { removeProfilePicture, updateProfilePicture } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
 
 // Changes the logged-in user's picture and saves it straight away.
@@ -17,12 +16,13 @@ export default function ProfilePictureEditor({ user, size }) {
   const isAdmin = user.role === "admin";
   const missingPicture = !user.profile_picture && !isAdmin;
 
-  async function savePicture(getPicture) {
+  // request = the API call to make: upload a new picture or remove the old one
+  async function save(request) {
     setSaving(true);
     setError("");
     setMessage("");
     try {
-      const data = await updateProfilePicture(await getPicture());
+      const data = await request();
       updateUser(data.user);
       setMessage(data.message);
     } catch (err) {
@@ -41,7 +41,7 @@ export default function ProfilePictureEditor({ user, size }) {
       setError(fileError);
       return;
     }
-    savePicture(() => fileToDataUrl(file));
+    save(() => updateProfilePicture(file));
   }
 
   return (
@@ -56,12 +56,13 @@ export default function ProfilePictureEditor({ user, size }) {
         onChange={handlePictureChange}
         optional={isAdmin}
         size={size}
+        disabled={saving}
       />
       {isAdmin && user.profile_picture && (
         <button
           type="button"
           disabled={saving}
-          onClick={() => savePicture(() => null)}
+          onClick={() => save(removeProfilePicture)}
           className="w-fit text-[0.8125rem] font-semibold text-red-600 hover:underline disabled:opacity-60"
         >
           Remove picture

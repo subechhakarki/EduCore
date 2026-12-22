@@ -156,6 +156,21 @@ export async function changeProfilePicture(req, res) {
     res.json({ message: "Profile picture updated", user });
 }
 
+// DELETE /api/auth/me/picture  (protected)
+// Students and instructors must keep a picture, so only admins can remove theirs
+export async function deleteProfilePicture(req, res) {
+    const current = await findById(req.userId);
+    if (!current) {
+        throw new AppError("User no longer exists", 401);
+    }
+    if (current.role !== ROLES.ADMIN) {
+        throw new AppError("Students and teachers must have a profile picture", 403);
+    }
+    const user = await updateProfilePicture(current.id, null);
+    await removePicture(current.profile_picture);
+    res.json({ message: "Profile picture removed", user });
+}
+
 // POST /api/auth/logout
 export function logout(req, res) {
     res.clearCookie(COOKIE_NAME, clearCookieOptions);

@@ -1,5 +1,6 @@
 import bcrypt from "bcryptjs";
 import pool from "../config/db.js";
+import { pictureExtension, savePicture } from "../utils/pictureFiles.js";
 
 // EduCore roles: admin, instructor, student
 export async function createUsersTable() {
@@ -19,6 +20,19 @@ created_at TIMESTAMP NOT NULL DEFAULT NOW()
     await pool.query(
         "ALTER TABLE users ADD COLUMN IF NOT EXISTS profile_picture TEXT",
     );
+}
+
+// Pictures used to be saved inside the database as text (data:image/png;base64,...).
+// This moves any old ones into backend/uploads/. It has nothing to do after that.
+export async function movePicturesToFiles() {
+    const result = await pool.query(
+        "SELECT id, profile_picture FROM users WHERE profile_picture LIKE 'data:%'",
+    );
+    for (const user of result.rows) {
+        const buffer = Buffer.from(user.profile_picture.split(",")[1] ?? "", "base64");
+        if (!pictureExtension(buffer)) continue;
+        await updateProfilePicture(user.id, await savePicture(buffer));
+    }
 }
 
 const PUBLIC_COLUMNS = "id, name, email, role, profile_picture, created_at";

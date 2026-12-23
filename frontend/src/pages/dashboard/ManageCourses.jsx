@@ -5,6 +5,7 @@ import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/ui/EmptyState";
+import { SkeletonRows } from "../../components/ui/Skeleton";
 import StatusLabel from "../../components/courses/StatusLabel";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Button from "../../components/ui/Button";
@@ -75,7 +76,7 @@ export default function ManageCourses() {
 
       <Panel title="Courses">
         {loading ? (
-          <p className="py-8 text-center text-sm text-slate-500">Loading courses…</p>
+          <SkeletonRows rows={4} label="Loading courses" />
         ) : courses.length === 0 ? (
           <EmptyState
             icon={<BookIcon />}

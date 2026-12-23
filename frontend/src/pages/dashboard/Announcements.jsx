@@ -4,6 +4,7 @@ import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/ui/EmptyState";
+import { SkeletonRows } from "../../components/ui/Skeleton";
 import AnnouncementForm from "../../components/announcements/AnnouncementForm";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
@@ -144,7 +145,7 @@ export default function Announcements() {
             }
           >
             {loading ? (
-              <p className="py-8 text-center text-sm text-slate-500">Loading announcements…</p>
+              <SkeletonRows rows={4} label="Loading announcements" />
             ) : visible.length === 0 ? (
               <EmptyState
                 icon={<MegaphoneIcon />}

@@ -5,6 +5,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
 import CourseForm from "../../components/courses/CourseForm";
 import Alert from "../../components/ui/Alert";
+import { SkeletonRows } from "../../components/ui/Skeleton";
 import { ChevronLeft } from "../../components/ui/Icons";
 import { createCourse, getCourse, updateCourse } from "../../api/coursesApi";
 import { useAuth } from "../../context/authContext";
@@ -89,7 +90,7 @@ export default function CourseEditor() {
               onSubmit={handleSubmit}
             />
           ) : (
-            <p className="py-8 text-center text-sm text-slate-500">Loading course…</p>
+            <SkeletonRows rows={4} label="Loading course" />
           )}
         </Panel>
       </div>

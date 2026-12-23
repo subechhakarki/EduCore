@@ -159,3 +159,10 @@ export const GridIcon = ({ size = 16 }) => (
     <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
   </svg>
 );
+
+export const WarningIcon = ({ size = 18 }) => (
+  <svg width={rem(size)} height={rem(size)} viewBox="0 0 24 24" {...base}>
+    <path d="M12 4 2.5 20h19L12 4Z" />
+    <path d="M12 10v4M12 17v.01" />
+  </svg>
+);

@@ -9,6 +9,7 @@ import { SkeletonRows } from "../../components/ui/Skeleton";
 import { ChevronLeft } from "../../components/ui/Icons";
 import { createCourse, getCourse, updateCourse } from "../../api/coursesApi";
 import { useAuth } from "../../context/authContext";
+import { useToast } from "../../context/toastContext";
 import { canManage } from "../../utils/roles";
 
 // /dashboard/courses/new       -> create a course
@@ -18,6 +19,7 @@ export default function CourseEditor() {
   const isNew = !id;
   const { user } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
   const [initialValues, setInitialValues] = useState(null);
   const [error, setError] = useState("");
 
@@ -49,11 +51,12 @@ export default function CourseEditor() {
   async function handleSubmit(values) {
     if (isNew) {
       await createCourse(values);
-      navigate("/dashboard/courses", { state: { message: `"${values.title}" was created.` } });
+      toast.success(`"${values.title}" was created`);
     } else {
       await updateCourse(id, values);
-      navigate("/dashboard/courses", { state: { message: `"${values.title}" was updated.` } });
+      toast.success(`"${values.title}" was updated`);
     }
+    navigate("/dashboard/courses");
   }
 
   return (

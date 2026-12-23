@@ -5,6 +5,7 @@ import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/ui/EmptyState";
 import { SkeletonRows } from "../../components/ui/Skeleton";
+import { useToast } from "../../context/toastContext";
 import AnnouncementForm from "../../components/announcements/AnnouncementForm";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
@@ -24,6 +25,7 @@ import { canManage, isStaff } from "../../utils/roles";
 // Teachers and admins: also post, edit and delete (CRUD).
 export default function Announcements() {
   const { user } = useAuth();
+  const toast = useToast();
   const staff = isStaff(user);
 
   const [announcements, setAnnouncements] = useState([]);
@@ -31,7 +33,6 @@ export default function Announcements() {
   const [courseFilter, setCourseFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
@@ -58,16 +59,14 @@ export default function Announcements() {
   async function handleCreate(values) {
     const data = await createAnnouncement(values);
     setAnnouncements((list) => [data.announcement, ...list]);
-    setMessage("Announcement posted.");
-    setError("");
+    toast.success("Announcement posted");
   }
 
   async function handleUpdate(values) {
     const data = await updateAnnouncement(editing.id, values);
     setAnnouncements((list) => list.map((a) => (a.id === editing.id ? data.announcement : a)));
     setEditing(null);
-    setMessage("Announcement updated.");
-    setError("");
+    toast.success("Announcement updated");
   }
 
   async function handleDelete() {
@@ -75,10 +74,10 @@ export default function Announcements() {
     try {
       await deleteAnnouncement(toDelete.id);
       setAnnouncements((list) => list.filter((a) => a.id !== toDelete.id));
-      setMessage("Announcement deleted.");
-      setError("");
+      if (editing?.id === toDelete.id) setEditing(null);
+      toast.success("Announcement deleted");
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     } finally {
       setDeleting(false);
       setToDelete(null);
@@ -102,8 +101,7 @@ export default function Announcements() {
         }
       />
 
-      <div className="flex flex-col gap-2">
-        <Alert type="success">{message}</Alert>
+      <div>
         <Alert>{error}</Alert>
       </div>
 

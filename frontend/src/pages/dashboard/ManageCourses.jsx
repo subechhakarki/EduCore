@@ -1,11 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/ui/EmptyState";
 import { SkeletonRows } from "../../components/ui/Skeleton";
+import { useToast } from "../../context/toastContext";
 import StatusLabel from "../../components/courses/StatusLabel";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Button from "../../components/ui/Button";
@@ -18,14 +19,12 @@ import { formatDateTime } from "../../utils/formatDate";
 // Teachers see and manage their own courses, admins see every course.
 export default function ManageCourses() {
   const { user } = useAuth();
-  const location = useLocation();
+  const toast = useToast();
   const isAdmin = user.role === "admin";
 
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  // Message from the editor page after saving ("Course created")
-  const [message, setMessage] = useState(location.state?.message ?? "");
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -45,10 +44,9 @@ export default function ManageCourses() {
     try {
       const data = await deleteCourse(toDelete.id);
       setCourses((list) => list.filter((c) => c.id !== toDelete.id));
-      setMessage(data.message);
-      setError("");
+      toast.success(data.message);
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     } finally {
       setDeleting(false);
       setToDelete(null);
@@ -69,8 +67,7 @@ export default function ManageCourses() {
         }
       />
 
-      <div className="flex flex-col gap-2">
-        <Alert type="success">{message}</Alert>
+      <div>
         <Alert>{error}</Alert>
       </div>
 

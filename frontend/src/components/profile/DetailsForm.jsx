@@ -5,15 +5,16 @@ import Input from "../ui/Input";
 import PasswordInput from "../ui/PasswordInput";
 import { updateProfile } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
+import { useToast } from "../../context/toastContext";
 import { validateDetails } from "../../validators/authValidator";
 
 // Edit name and email. The password field only shows when the email changes.
 export default function DetailsForm({ user }) {
   const { updateUser } = useAuth();
+  const toast = useToast();
   const [form, setForm] = useState({ name: user.name, email: user.email, currentPassword: "" });
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const [triedSubmit, setTriedSubmit] = useState(false);
 
@@ -24,7 +25,6 @@ export default function DetailsForm({ user }) {
   function handleChange(e) {
     const next = { ...form, [e.target.name]: e.target.value };
     setForm(next);
-    setMessage("");
     // After the first submit, errors update as the user fixes them
     if (triedSubmit) setErrors(validateDetails(next, isNewEmail(next.email)));
   }
@@ -47,7 +47,7 @@ export default function DetailsForm({ user }) {
       updateUser(data.user);
       setForm({ name: data.user.name, email: data.user.email, currentPassword: "" });
       setTriedSubmit(false);
-      setMessage("Your details were saved.");
+      toast.success("Profile updated");
     } catch (error) {
       // 409 = email already registered, 403 = wrong current password
       if (error.status === 409) setErrors({ email: error.message });
@@ -94,7 +94,6 @@ export default function DetailsForm({ user }) {
           hint="Needed because you are changing your email."
         />
       )}
-      <Alert type="success">{message}</Alert>
       <Alert>{serverError}</Alert>
       <Button type="submit" disabled={saving || !changed} className="w-full sm:w-fit">
         {saving ? "Saving…" : "Save details"}

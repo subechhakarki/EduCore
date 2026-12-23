@@ -4,14 +4,15 @@ import ProfilePictureInput from "../ui/ProfilePictureInput";
 import { profilePictureError } from "../../validators/authValidator";
 import { removeProfilePicture, updateProfilePicture } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
+import { useToast } from "../../context/toastContext";
 
 // Changes the logged-in user's picture and saves it straight away.
 // Used on the My profile page and in the dashboard's "Your account" box.
 // Students and instructors must have a picture; admins can remove theirs.
 export default function ProfilePictureEditor({ user, size }) {
   const { updateUser } = useAuth();
+  const toast = useToast();
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const isAdmin = user.role === "admin";
   const missingPicture = !user.profile_picture && !isAdmin;
@@ -20,11 +21,10 @@ export default function ProfilePictureEditor({ user, size }) {
   async function save(request) {
     setSaving(true);
     setError("");
-    setMessage("");
     try {
       const data = await request();
       updateUser(data.user);
-      setMessage(data.message);
+      toast.success(data.message);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -37,7 +37,6 @@ export default function ProfilePictureEditor({ user, size }) {
     if (!file) return;
     const fileError = profilePictureError(file, user.role);
     if (fileError) {
-      setMessage("");
       setError(fileError);
       return;
     }
@@ -69,7 +68,6 @@ export default function ProfilePictureEditor({ user, size }) {
         </button>
       )}
       {saving && <p className="text-[0.8125rem] text-slate-500">Saving picture…</p>}
-      <Alert type="success">{message}</Alert>
       <Alert>{error}</Alert>
     </div>
   );

@@ -4,22 +4,22 @@ import Button from "../ui/Button";
 import PasswordInput from "../ui/PasswordInput";
 import PasswordRules from "../auth/PasswordRules";
 import { updateProfile } from "../../api/authApi";
+import { useToast } from "../../context/toastContext";
 import { validatePasswordChange } from "../../validators/authValidator";
 
 const EMPTY = { currentPassword: "", newPassword: "", confirmPassword: "" };
 
 export default function PasswordForm({ user }) {
+  const toast = useToast();
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
-  const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
   const [triedSubmit, setTriedSubmit] = useState(false);
 
   function handleChange(e) {
     const next = { ...form, [e.target.name]: e.target.value };
     setForm(next);
-    setMessage("");
     if (triedSubmit) setErrors(validatePasswordChange(next));
   }
 
@@ -42,7 +42,7 @@ export default function PasswordForm({ user }) {
       });
       setForm(EMPTY);
       setTriedSubmit(false);
-      setMessage("Your password was changed. Use the new one next time you log in.");
+      toast.success("Password changed. Use the new one next time you log in");
     } catch (error) {
       // 403 = wrong current password
       if (error.status === 403) setErrors({ currentPassword: error.message });
@@ -83,7 +83,6 @@ export default function PasswordForm({ user }) {
         onChange={handleChange}
         error={errors.confirmPassword}
       />
-      <Alert type="success">{message}</Alert>
       <Alert>{serverError}</Alert>
       <Button type="submit" disabled={saving} className="w-full sm:w-fit">
         {saving ? "Saving…" : "Change password"}

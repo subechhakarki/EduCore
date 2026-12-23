@@ -16,6 +16,7 @@ import {
   UserIcon,
 } from "../ui/Icons";
 import { useAuth } from "../../context/authContext";
+import { useToast } from "../../context/toastContext";
 import { ROLE_LABELS, dashboardPath, isStaff } from "../../utils/roles";
 import { CATEGORIES } from "../../constants/courseOptions";
 
@@ -64,12 +65,14 @@ export default function Navbar() {
   const userMenuRef = useRef(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
 
   async function handleLogout() {
     setUserMenuOpen(false);
     setOpen(false);
     await logout();
     navigate("/login");
+    toast.success("You are logged out");
   }
 
   // Close the Explore and user menus when clicking outside them

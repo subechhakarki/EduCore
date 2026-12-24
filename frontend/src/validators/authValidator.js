@@ -11,7 +11,7 @@ export const PASSWORD_RULES = [
   { label: "A symbol, like ! @ # $", test: (p) => /[^A-Za-z0-9]/.test(p) },
 ];
 
-function emailError(email) {
+export function emailError(email) {
   const value = email.trim();
   if (!value) return "Email is required";
   if (value.length > 150) return "Email must be at most 150 characters";
@@ -19,7 +19,7 @@ function emailError(email) {
   return null;
 }
 
-function nameError(name) {
+export function nameError(name) {
   const value = name.trim();
   if (!value) return "Full name is required";
   if (value.length < 2) return "Name must be at least 2 characters";
@@ -30,7 +30,7 @@ function nameError(name) {
   return null;
 }
 
-function passwordError(password) {
+export function passwordError(password) {
   if (!password) return "Password is required";
   if (password.length < 8) return "Password must be at least 8 characters";
   if (password.length > 72) return "Password must be at most 72 characters";
@@ -54,7 +54,7 @@ export function profilePictureError(file, role = "student") {
 }
 
 // Removes the keys that have no error
-function clean(errors) {
+export function clean(errors) {
   return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
 }
 

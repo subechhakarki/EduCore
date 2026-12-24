@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
@@ -36,6 +36,7 @@ export default function Announcements() {
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const formRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -55,6 +56,12 @@ export default function Announcements() {
   // Edit/Delete buttons: author, the course's teacher, or an admin
   const canChange = (a) =>
     staff && (canManage(user, a.author_id) || user.id === a.instructor_id);
+
+  // The form is above the list on phones, so scroll up to it
+  function startEditing(announcement) {
+    setEditing(announcement);
+    formRef.current?.scrollIntoView({ block: "nearest" });
+  }
 
   async function handleCreate(values) {
     const data = await createAnnouncement(values);
@@ -105,9 +112,9 @@ export default function Announcements() {
         <Alert>{error}</Alert>
       </div>
 
-      <div className={`grid gap-6 ${staff ? "lg:grid-cols-3" : ""}`}>
+      <div className={`grid grid-cols-1 gap-6 ${staff ? "lg:grid-cols-3" : ""}`}>
         {staff && (
-          <div className="lg:order-2">
+          <div ref={formRef} className="scroll-mt-20 lg:order-2">
             <Panel title={editing ? "Edit announcement" : "New announcement"}>
               <AnnouncementForm
                 key={editing?.id ?? "new"}
@@ -131,7 +138,7 @@ export default function Announcements() {
                     id="course-filter"
                     value={courseFilter}
                     onChange={(e) => setCourseFilter(e.target.value)}
-                    className="h-9 max-w-52 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-600"
+                    className="h-9 max-w-52 max-[380px]:max-w-36 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-600"
                   >
                     <option value="">All courses</option>
                     {courseNames.map(([id, title]) => (
@@ -156,7 +163,7 @@ export default function Announcements() {
                   <AnnouncementItem
                     key={a.id}
                     announcement={a}
-                    onEdit={canChange(a) ? setEditing : undefined}
+                    onEdit={canChange(a) ? startEditing : undefined}
                     onDelete={canChange(a) ? setToDelete : undefined}
                   />
                 ))}

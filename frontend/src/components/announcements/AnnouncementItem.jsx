@@ -27,7 +27,7 @@ export default function AnnouncementItem({ announcement: a, showCourse = true, o
                 onClick={() => onEdit(a)}
                 className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-brand-600 hover:bg-brand-50"
               >
-                Edit
+                Edit<span className="sr-only"> {a.title}</span>
               </button>
             )}
             {onDelete && (
@@ -36,7 +36,7 @@ export default function AnnouncementItem({ announcement: a, showCourse = true, o
                 onClick={() => onDelete(a)}
                 className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-red-600 hover:bg-red-50"
               >
-                Delete
+                Delete<span className="sr-only"> {a.title}</span>
               </button>
             )}
           </div>

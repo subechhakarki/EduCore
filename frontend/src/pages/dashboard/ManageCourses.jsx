@@ -85,7 +85,7 @@ export default function ManageCourses() {
             </Button>
           </EmptyState>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-slate-200">
+          <div className="relative overflow-x-auto rounded-md border border-slate-200">
             <table className="w-full min-w-[45rem] text-left text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
                 <tr>
@@ -121,14 +121,14 @@ export default function ManageCourses() {
                           to={`/dashboard/courses/${c.id}/edit`}
                           className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-brand-600 hover:bg-brand-50"
                         >
-                          Edit
+                          Edit<span className="sr-only"> {c.title}</span>
                         </Link>
                         <button
                           type="button"
                           onClick={() => setToDelete(c)}
                           className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-red-600 hover:bg-red-50"
                         >
-                          Delete
+                          Delete<span className="sr-only"> {c.title}</span>
                         </button>
                       </div>
                     </td>

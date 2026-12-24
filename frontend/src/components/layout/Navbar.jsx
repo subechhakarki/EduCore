@@ -14,6 +14,7 @@ import {
   MenuIcon,
   SearchIcon,
   UserIcon,
+  UsersIcon,
 } from "../ui/Icons";
 import { useAuth } from "../../context/authContext";
 import { useToast } from "../../context/toastContext";
@@ -174,6 +175,15 @@ export default function Navbar() {
                       className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
                     >
                       <BookIcon size={16} /> {user.role === "admin" ? "All courses" : "My courses"}
+                    </Link>
+                  )}
+                  {user.role === "admin" && (
+                    <Link
+                      to="/dashboard/users"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                    >
+                      <UsersIcon size={16} /> Manage users
                     </Link>
                   )}
                   <Link

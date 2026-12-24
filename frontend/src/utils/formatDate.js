@@ -8,6 +8,15 @@ export function formatLongDate(date = new Date()) {
   });
 }
 
+// "11 Dec 2026"
+export function formatDate(value) {
+  return new Date(value).toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
 // "11 Dec 2026, 4:58 pm"
 export function formatDateTime(value) {
   if (!value) return "—";

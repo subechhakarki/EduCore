@@ -15,6 +15,7 @@ import ManageCourses from "./pages/dashboard/ManageCourses";
 import CourseEditor from "./pages/dashboard/CourseEditor";
 import Announcements from "./pages/dashboard/Announcements";
 import Profile from "./pages/profile/Profile";
+import ManageUsers from "./pages/admin/ManageUsers";
 import { STAFF_ROLES } from "./utils/roles";
 
 export default function App() {
@@ -46,6 +47,11 @@ export default function App() {
           <Route path="/dashboard/courses" element={<ManageCourses />} />
           <Route path="/dashboard/courses/new" element={<CourseEditor />} />
           <Route path="/dashboard/courses/:id/edit" element={<CourseEditor />} />
+        </Route>
+
+        {/* Admins only */}
+        <Route element={<ProtectedRoute roles={["admin"]} />}>
+          <Route path="/dashboard/users" element={<ManageUsers />} />
         </Route>
 
         <Route path="*" element={<NotFound />} />

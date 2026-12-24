@@ -166,3 +166,9 @@ export const WarningIcon = ({ size = 18 }) => (
     <path d="M12 10v4M12 17v.01" />
   </svg>
 );
+
+export const PlusIcon = ({ size = 18 }) => (
+  <svg width={rem(size)} height={rem(size)} viewBox="0 0 24 24" {...base} strokeWidth={2.5}>
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);

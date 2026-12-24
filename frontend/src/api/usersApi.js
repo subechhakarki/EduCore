@@ -31,7 +31,3 @@ export function updateUser(id, { name, email, role, profilePicture }) {
 export function deleteUser(id) {
   return apiRequest(`/users/${id}`, { method: "DELETE" });
 }
-
-export function updateUserRole(id, role) {
-  return apiRequest(`/users/${id}/role`, { method: "PATCH", body: { role } });
-}

@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import Card from "../ui/Card";
-import { ClockIcon, LayersIcon, LockIcon } from "../ui/Icons";
+import { LayersIcon, LockIcon } from "../ui/Icons";
 
 export default function CourseCard({ course }) {
   const isFull = course.seatsLeft === 0;
@@ -43,10 +43,7 @@ export default function CourseCard({ course }) {
           }`}
         >
           {isFull ? (
-            <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 font-semibold text-amber-800">
-              <ClockIcon />
-              Full · waitlist open
-            </span>
+            <span className="font-semibold text-red-600">Full · waitlist open</span>
           ) : (
             <span className={isLow ? "font-medium text-amber-700" : "text-slate-600"}>
               {course.seatsLeft} of {course.totalSeats} seats left

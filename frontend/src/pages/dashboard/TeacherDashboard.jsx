@@ -7,7 +7,7 @@ import StatCard from "../../components/dashboard/StatCard";
 import Panel from "../../components/dashboard/Panel";
 import EmptyState from "../../components/ui/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
-import ManageUsers from "../../components/dashboard/ManageUsers";
+import LatestUsers from "../../components/users/LatestUsers";
 import StatusLabel from "../../components/courses/StatusLabel";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import Button from "../../components/ui/Button";
@@ -28,6 +28,7 @@ const quickActions = [
 ];
 
 const adminActions = [
+  { label: "Manage users", text: "Add, edit or remove accounts.", to: "/dashboard/users" },
   { label: "Manage categories", text: "Organise the course catalogue." },
 ];
 
@@ -71,7 +72,7 @@ export default function TeacherDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
-          {isAdmin && <ManageUsers currentUser={user} />}
+          {isAdmin && <LatestUsers />}
 
           <Panel
             title={isAdmin ? "All courses" : "Your courses"}

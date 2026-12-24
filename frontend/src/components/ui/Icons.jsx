@@ -62,13 +62,6 @@ export const LockIcon = ({ size = 13 }) => (
   </svg>
 );
 
-export const ClockIcon = ({ size = 13 }) => (
-  <svg width={rem(size)} height={rem(size)} viewBox="0 0 24 24" {...base} strokeWidth={2.2}>
-    <circle cx="12" cy="12" r="9" />
-    <path d="M12 7v5l3 2" />
-  </svg>
-);
-
 export const MenuIcon = ({ size = 22 }) => (
   <svg width={rem(size)} height={rem(size)} viewBox="0 0 24 24" {...base}>
     <path d="M4 6h16M4 12h16M4 18h16" />

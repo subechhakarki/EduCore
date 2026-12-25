@@ -63,7 +63,7 @@ export default function Footer() {
             </div>
           ))}
         </div>
-        <div className="mt-10 flex flex-col items-center gap-2 border-t border-slate-200 py-5 text-[13px] text-slate-500 sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col items-center gap-2 border-t border-slate-200 py-5 text-[0.8125rem] text-slate-500 sm:flex-row sm:justify-between">
           <p>&copy; {year} EduCore. All rights reserved.</p>
           <Link to="/terms" className="hover:text-brand-600">
             Terms and Conditions

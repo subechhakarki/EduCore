@@ -24,7 +24,7 @@ export default function Terms() {
   }, []);
 
   return (
-    <Container className="grid gap-10 py-12 md:grid-cols-[220px_1fr] md:gap-16">
+    <Container className="grid gap-10 py-12 md:grid-cols-[13.75rem_1fr] md:gap-16">
       {/* Side menu */}
       <nav aria-label="Terms sections" className="hidden md:block">
         <ul className="sticky top-24 space-y-4 border-r border-slate-200 pr-6">

@@ -1,5 +1,7 @@
+import { pictureExtension } from "../utils/pictureFiles.js";
+
 // Register and login rules. The frontend uses the same rules in
-// frontend/src/utils/validators.js so the user sees errors before sending.
+// frontend/src/validators/authValidator.js so the user sees errors before sending.
 export const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const NAME_REGEX = /^[A-Za-z][A-Za-z .'-]*$/;
 
@@ -30,7 +32,21 @@ export function validatePassword(password) {
     return null;
 }
 
-export function validateRegister(body) {
+// file is what multer puts in req.file (undefined when nothing was sent).
+// Students and instructors must have a picture, admins can leave it empty.
+// multer already checked the size and the type; this checks the real content.
+export function validateProfilePicture(file, role) {
+    if (!file) {
+        return role === "admin" ? null : "Profile picture is required";
+    }
+    if (!pictureExtension(file.buffer)) {
+        return "Profile picture must be a PNG, JPG or WEBP image";
+    }
+    return null;
+}
+
+// Everyone who registers starts as a student, so the picture is required here
+export function validateRegister(body, file) {
     const { name, email, password } = body ?? {};
     if (
         typeof name !== "string" ||
@@ -39,7 +55,32 @@ export function validateRegister(body) {
     ) {
         return "Name, email and password are required";
     }
-    return validateName(name) ?? validateEmail(email) ?? validatePassword(password);
+    return (
+        validateName(name) ??
+        validateEmail(email) ??
+        validatePassword(password) ??
+        validateProfilePicture(file, "student")
+    );
+}
+
+// PUT /api/auth/me. newPassword is optional: leave it out to keep the old one.
+// The controller checks that currentPassword is the right one.
+export function validateProfileUpdate(body) {
+    const { name, email, currentPassword, newPassword } = body ?? {};
+    if (typeof name !== "string" || typeof email !== "string") {
+        return "Name and email are required";
+    }
+    if (currentPassword !== undefined && typeof currentPassword !== "string") {
+        return "Current password is not valid";
+    }
+    if (newPassword !== undefined && typeof newPassword !== "string") {
+        return "New password is not valid";
+    }
+    return (
+        validateName(name) ??
+        validateEmail(email) ??
+        (newPassword === undefined ? null : validatePassword(newPassword))
+    );
 }
 
 export function validateLogin(body) {

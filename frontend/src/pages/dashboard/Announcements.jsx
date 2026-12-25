@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
+import { SkeletonRows } from "../../components/ui/Skeleton";
+import { useToast } from "../../context/toastContext";
 import AnnouncementForm from "../../components/announcements/AnnouncementForm";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
@@ -23,6 +25,7 @@ import { canManage, isStaff } from "../../utils/roles";
 // Teachers and admins: also post, edit and delete (CRUD).
 export default function Announcements() {
   const { user } = useAuth();
+  const toast = useToast();
   const staff = isStaff(user);
 
   const [announcements, setAnnouncements] = useState([]);
@@ -30,10 +33,10 @@ export default function Announcements() {
   const [courseFilter, setCourseFilter] = useState("");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  const [message, setMessage] = useState("");
   const [editing, setEditing] = useState(null);
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const formRef = useRef(null);
 
   useEffect(() => {
     let cancelled = false;
@@ -54,19 +57,23 @@ export default function Announcements() {
   const canChange = (a) =>
     staff && (canManage(user, a.author_id) || user.id === a.instructor_id);
 
+  // The form is above the list on phones, so scroll up to it
+  function startEditing(announcement) {
+    setEditing(announcement);
+    formRef.current?.scrollIntoView({ block: "nearest" });
+  }
+
   async function handleCreate(values) {
     const data = await createAnnouncement(values);
     setAnnouncements((list) => [data.announcement, ...list]);
-    setMessage("Announcement posted.");
-    setError("");
+    toast.success("Announcement posted");
   }
 
   async function handleUpdate(values) {
     const data = await updateAnnouncement(editing.id, values);
     setAnnouncements((list) => list.map((a) => (a.id === editing.id ? data.announcement : a)));
     setEditing(null);
-    setMessage("Announcement updated.");
-    setError("");
+    toast.success("Announcement updated");
   }
 
   async function handleDelete() {
@@ -74,10 +81,10 @@ export default function Announcements() {
     try {
       await deleteAnnouncement(toDelete.id);
       setAnnouncements((list) => list.filter((a) => a.id !== toDelete.id));
-      setMessage("Announcement deleted.");
-      setError("");
+      if (editing?.id === toDelete.id) setEditing(null);
+      toast.success("Announcement deleted");
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     } finally {
       setDeleting(false);
       setToDelete(null);
@@ -101,14 +108,13 @@ export default function Announcements() {
         }
       />
 
-      <div className="flex flex-col gap-2">
-        <Alert type="success">{message}</Alert>
+      <div>
         <Alert>{error}</Alert>
       </div>
 
-      <div className={`grid gap-6 ${staff ? "lg:grid-cols-3" : ""}`}>
+      <div className={`grid grid-cols-1 gap-6 ${staff ? "lg:grid-cols-3" : ""}`}>
         {staff && (
-          <div className="lg:order-2">
+          <div ref={formRef} className="scroll-mt-20 lg:order-2">
             <Panel title={editing ? "Edit announcement" : "New announcement"}>
               <AnnouncementForm
                 key={editing?.id ?? "new"}
@@ -132,7 +138,7 @@ export default function Announcements() {
                     id="course-filter"
                     value={courseFilter}
                     onChange={(e) => setCourseFilter(e.target.value)}
-                    className="h-9 max-w-52 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-600"
+                    className="h-9 max-w-52 max-[380px]:max-w-36 rounded-md border border-slate-300 bg-white px-2 text-sm outline-none focus:border-brand-600"
                   >
                     <option value="">All courses</option>
                     {courseNames.map(([id, title]) => (
@@ -144,7 +150,7 @@ export default function Announcements() {
             }
           >
             {loading ? (
-              <p className="py-8 text-center text-sm text-slate-500">Loading announcements…</p>
+              <SkeletonRows rows={4} label="Loading announcements" />
             ) : visible.length === 0 ? (
               <EmptyState
                 icon={<MegaphoneIcon />}
@@ -157,7 +163,7 @@ export default function Announcements() {
                   <AnnouncementItem
                     key={a.id}
                     announcement={a}
-                    onEdit={canChange(a) ? setEditing : undefined}
+                    onEdit={canChange(a) ? startEditing : undefined}
                     onDelete={canChange(a) ? setToDelete : undefined}
                   />
                 ))}

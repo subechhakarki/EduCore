@@ -17,7 +17,7 @@ export default function AnnouncementItem({ announcement: a, showCourse = true, o
               {a.course_title}
             </Link>
           )}
-          <h3 className="text-[15px] font-bold text-slate-900">{a.title}</h3>
+          <h3 className="text-[0.9375rem] font-bold text-slate-900">{a.title}</h3>
         </div>
         {(onEdit || onDelete) && (
           <div className="flex gap-1">
@@ -25,18 +25,18 @@ export default function AnnouncementItem({ announcement: a, showCourse = true, o
               <button
                 type="button"
                 onClick={() => onEdit(a)}
-                className="rounded-md px-2 py-1 text-[13px] font-semibold text-brand-600 hover:bg-brand-50"
+                className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-brand-600 hover:bg-brand-50"
               >
-                Edit
+                Edit<span className="sr-only"> {a.title}</span>
               </button>
             )}
             {onDelete && (
               <button
                 type="button"
                 onClick={() => onDelete(a)}
-                className="rounded-md px-2 py-1 text-[13px] font-semibold text-red-600 hover:bg-red-50"
+                className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-red-600 hover:bg-red-50"
               >
-                Delete
+                Delete<span className="sr-only"> {a.title}</span>
               </button>
             )}
           </div>

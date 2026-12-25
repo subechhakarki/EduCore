@@ -112,7 +112,7 @@ export default function ExploreCourses({ search, onClearSearch }) {
           </div>
         </div>
 
-        <div className="grid items-start gap-8 md:grid-cols-[220px_1fr]">
+        <div className="grid items-start gap-8 md:grid-cols-[13.75rem_1fr]">
           <div className={`${showFilters ? "block" : "hidden"} rounded-lg bg-white p-4 md:block md:bg-transparent md:p-0`}>
             <CourseFilters
               groups={groups}
@@ -145,7 +145,7 @@ export default function ExploreCourses({ search, onClearSearch }) {
               <button type="button" disabled aria-label="Previous page">
                 <ChevronLeft />
               </button>
-              <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-600 text-[13px] font-semibold text-white">
+              <span className="grid h-7 w-7 place-items-center rounded-md bg-brand-600 text-[0.8125rem] font-semibold text-white">
                 1
               </span>
               <button type="button" disabled aria-label="Next page">

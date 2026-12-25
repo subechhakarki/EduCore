@@ -5,9 +5,9 @@ import DashboardShell from "../../components/dashboard/DashboardShell";
 import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import StatCard from "../../components/dashboard/StatCard";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
-import ManageUsers from "../../components/dashboard/ManageUsers";
+import LatestUsers from "../../components/users/LatestUsers";
 import StatusLabel from "../../components/courses/StatusLabel";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
 import Button from "../../components/ui/Button";
@@ -28,6 +28,7 @@ const quickActions = [
 ];
 
 const adminActions = [
+  { label: "Manage users", text: "Add, edit or remove accounts.", to: "/dashboard/users" },
   { label: "Manage categories", text: "Organise the course catalogue." },
 ];
 
@@ -71,12 +72,12 @@ export default function TeacherDashboard() {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="flex flex-col gap-6 lg:col-span-2">
-          {isAdmin && <ManageUsers currentUser={user} />}
+          {isAdmin && <LatestUsers />}
 
           <Panel
             title={isAdmin ? "All courses" : "Your courses"}
             action={
-              <Link to="/dashboard/courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/courses" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 Manage courses
               </Link>
             }
@@ -131,15 +132,15 @@ export default function TeacherDashboard() {
                       className="block rounded-md border border-slate-200 px-3 py-2.5 hover:border-brand-600"
                     >
                       <p className="text-sm font-semibold text-brand-700">{action.label}</p>
-                      <p className="text-[12.5px] text-slate-500">{action.text}</p>
+                      <p className="text-[0.78125rem] text-slate-500">{action.text}</p>
                     </Link>
                   ) : (
                     <div className="rounded-md border border-slate-200 px-3 py-2.5">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-sm font-semibold text-slate-900">{action.label}</p>
-                        <span className="text-[11px] font-medium text-slate-400">Coming soon</span>
+                        <span className="text-[0.6875rem] font-medium text-slate-400">Coming soon</span>
                       </div>
-                      <p className="text-[12.5px] text-slate-500">{action.text}</p>
+                      <p className="text-[0.78125rem] text-slate-500">{action.text}</p>
                     </div>
                   )}
                 </li>
@@ -149,7 +150,7 @@ export default function TeacherDashboard() {
           <Panel
             title="Latest announcements"
             action={
-              <Link to="/dashboard/announcements" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/announcements" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 See all
               </Link>
             }

@@ -5,7 +5,7 @@ import DashboardShell from "../../components/dashboard/DashboardShell";
 import DashboardHeader from "../../components/dashboard/DashboardHeader";
 import StatCard from "../../components/dashboard/StatCard";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
 import ProfileCard from "../../components/dashboard/ProfileCard";
 import Button from "../../components/ui/Button";
 import AnnouncementItem from "../../components/announcements/AnnouncementItem";
@@ -51,7 +51,7 @@ export default function StudentDashboard() {
           <Panel
             title="Continue learning"
             action={
-              <Link to="/courses" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/courses" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 Browse more
               </Link>
             }
@@ -84,7 +84,7 @@ export default function StudentDashboard() {
           <Panel
             title="Announcements"
             action={
-              <Link to="/dashboard/announcements" className="text-[13px] font-semibold text-brand-600 hover:underline">
+              <Link to="/dashboard/announcements" className="text-[0.8125rem] font-semibold text-brand-600 hover:underline">
                 See all
               </Link>
             }

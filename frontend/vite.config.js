@@ -11,6 +11,8 @@ export default defineConfig({
     // problem and the login cookie is sent with every request.
     proxy: {
       '/api': 'http://localhost:8000',
+      // Uploaded profile pictures
+      '/uploads': 'http://localhost:8000',
     },
   },
 })

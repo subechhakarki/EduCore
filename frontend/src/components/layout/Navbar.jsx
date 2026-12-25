@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import Container from "./Container";
 import Button from "../ui/Button";
 import Logo from "../ui/Logo";
+import Avatar from "../ui/Avatar";
 import {
   BookIcon,
   ChevronDown,
@@ -12,8 +13,11 @@ import {
   MegaphoneIcon,
   MenuIcon,
   SearchIcon,
+  UserIcon,
+  UsersIcon,
 } from "../ui/Icons";
 import { useAuth } from "../../context/authContext";
+import { useToast } from "../../context/toastContext";
 import { ROLE_LABELS, dashboardPath, isStaff } from "../../utils/roles";
 import { CATEGORIES } from "../../constants/courseOptions";
 
@@ -54,15 +58,6 @@ outline-none focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15"
   );
 }
 
-function initials(name) {
-  return name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
-}
-
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [exploreOpen, setExploreOpen] = useState(false);
@@ -71,12 +66,14 @@ export default function Navbar() {
   const userMenuRef = useRef(null);
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const toast = useToast();
 
   async function handleLogout() {
     setUserMenuOpen(false);
     setOpen(false);
     await logout();
     navigate("/login");
+    toast.success("You are logged out");
   }
 
   // Close the Explore and user menus when clicking outside them
@@ -145,9 +142,7 @@ export default function Navbar() {
                 aria-label="Account menu"
                 className="inline-flex items-center gap-1.5 rounded-full p-0.5 pr-1.5 hover:bg-slate-100"
               >
-                <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-100 text-xs font-bold text-brand-700">
-                  {initials(user.name)}
-                </span>
+                <Avatar name={user.name} src={user.profile_picture} size="sm" />
                 <ChevronDown />
               </button>
               {userMenuOpen && (
@@ -166,6 +161,13 @@ export default function Navbar() {
                   >
                     <GridIcon /> Dashboard
                   </Link>
+                  <Link
+                    to="/profile"
+                    onClick={() => setUserMenuOpen(false)}
+                    className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                  >
+                    <UserIcon /> My profile
+                  </Link>
                   {isStaff(user) && (
                     <Link
                       to="/dashboard/courses"
@@ -173,6 +175,15 @@ export default function Navbar() {
                       className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
                     >
                       <BookIcon size={16} /> {user.role === "admin" ? "All courses" : "My courses"}
+                    </Link>
+                  )}
+                  {user.role === "admin" && (
+                    <Link
+                      to="/dashboard/users"
+                      onClick={() => setUserMenuOpen(false)}
+                      className="flex items-center gap-2 rounded-md px-3 py-2 text-sm text-slate-700 hover:bg-slate-100"
+                    >
+                      <UsersIcon size={16} /> Manage users
                     </Link>
                   )}
                   <Link
@@ -230,6 +241,15 @@ text-slate-700 hover:bg-slate-100 md:hidden"
                 {item.label}
               </Link>
             ))}
+            {user && (
+              <Link
+                to="/profile"
+                onClick={() => setOpen(false)}
+                className="flex items-center gap-3 rounded-md border-t border-slate-200 px-3 py-3 font-semibold text-slate-800 hover:bg-slate-100"
+              >
+                <Avatar name={user.name} src={user.profile_picture} size="sm" /> My profile
+              </Link>
+            )}
             {user ? (
               <div className="mt-2 grid grid-cols-2 gap-2">
                 <Button as={Link} to={dashboardPath(user.role)} onClick={() => setOpen(false)}>

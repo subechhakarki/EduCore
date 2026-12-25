@@ -8,7 +8,7 @@ export default function Stats() {
         {stats.map((stat) => (
           <div key={stat.label} className="text-center">
             <p className="text-2xl font-extrabold">{stat.value}</p>
-            <p className="text-[12.5px] text-slate-500">{stat.label}</p>
+            <p className="text-[0.78125rem] text-slate-500">{stat.label}</p>
           </div>
         ))}
       </Container>

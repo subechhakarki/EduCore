@@ -2,11 +2,13 @@ import { useEffect, useRef } from "react";
 import Button from "./Button";
 
 // "Are you sure?" box used before deleting something.
+// children = extra content under the message, like a password field.
 // Uses the browser's <dialog> element so Esc and focus work out of the box.
 export default function ConfirmDialog({
   open,
   title,
   message,
+  children,
   confirmLabel = "Delete",
   busy = false,
   onConfirm,
@@ -31,6 +33,7 @@ export default function ConfirmDialog({
     >
       <h2 className="text-base font-bold text-slate-900">{title}</h2>
       <p className="mt-1.5 text-sm text-slate-600">{message}</p>
+      {children && <div className="mt-4">{children}</div>}
       <div className="mt-5 flex justify-end gap-2">
         <Button variant="ghost" onClick={onCancel} disabled={busy}>
           Cancel

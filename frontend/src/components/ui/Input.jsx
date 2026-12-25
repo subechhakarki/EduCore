@@ -20,7 +20,7 @@ export default function Input({
         <input
           id={id}
           aria-invalid={error ? "true" : "false"}
-          className={`h-10 w-full rounded-md border bg-white px-3 text-[14.5px]
+          className={`h-10 w-full rounded-md border bg-white px-3 text-[0.90625rem]
 text-slate-900 outline-none placeholder:text-slate-400
 focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 ${
             error ? "border-red-500" : "border-slate-300"
@@ -30,7 +30,7 @@ focus:border-brand-600 focus:ring-3 focus:ring-brand-600/15 ${
         {children}
       </div>
       {error ? (
-        <p className="text-[12.5px] text-red-600">{error}</p>
+        <p className="text-[0.78125rem] text-red-600">{error}</p>
       ) : (
         hint && <p className="text-xs text-slate-500">{hint}</p>
       )}

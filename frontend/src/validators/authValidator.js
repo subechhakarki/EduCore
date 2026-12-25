@@ -11,7 +11,7 @@ export const PASSWORD_RULES = [
   { label: "A symbol, like ! @ # $", test: (p) => /[^A-Za-z0-9]/.test(p) },
 ];
 
-function emailError(email) {
+export function emailError(email) {
   const value = email.trim();
   if (!value) return "Email is required";
   if (value.length > 150) return "Email must be at most 150 characters";
@@ -19,7 +19,7 @@ function emailError(email) {
   return null;
 }
 
-function nameError(name) {
+export function nameError(name) {
   const value = name.trim();
   if (!value) return "Full name is required";
   if (value.length < 2) return "Name must be at least 2 characters";
@@ -30,7 +30,7 @@ function nameError(name) {
   return null;
 }
 
-function passwordError(password) {
+export function passwordError(password) {
   if (!password) return "Password is required";
   if (password.length < 8) return "Password must be at least 8 characters";
   if (password.length > 72) return "Password must be at most 72 characters";
@@ -40,8 +40,21 @@ function passwordError(password) {
   return null;
 }
 
+// Profile pictures: required for students and instructors, optional for admins.
+// The backend checks the same types and size again.
+export const PICTURE_TYPES = ["image/png", "image/jpeg", "image/webp"];
+export const PICTURE_ACCEPT = PICTURE_TYPES.join(",");
+export const MAX_PICTURE_BYTES = 1024 * 1024; // 1 MB
+
+export function profilePictureError(file, role = "student") {
+  if (!file) return role === "admin" ? null : "Profile picture is required";
+  if (!PICTURE_TYPES.includes(file.type)) return "Choose a PNG, JPG or WEBP image";
+  if (file.size > MAX_PICTURE_BYTES) return "Picture must be 1 MB or smaller";
+  return null;
+}
+
 // Removes the keys that have no error
-function clean(errors) {
+export function clean(errors) {
   return Object.fromEntries(Object.entries(errors).filter(([, value]) => value));
 }
 
@@ -52,8 +65,35 @@ export function validateLogin({ email, password }) {
   });
 }
 
-export function validateRegister({ name, email, password, confirmPassword, agreeTerms }) {
+// My profile: name and email. A new email also needs the current password.
+export function validateDetails({ name, email, currentPassword }, emailChanged) {
   return clean({
+    name: nameError(name),
+    email: emailError(email),
+    currentPassword:
+      emailChanged && !currentPassword ? "Enter your current password to change your email" : null,
+  });
+}
+
+// My profile: change password
+export function validatePasswordChange({ currentPassword, newPassword, confirmPassword }) {
+  return clean({
+    currentPassword: currentPassword ? null : "Current password is required",
+    newPassword:
+      passwordError(newPassword) ??
+      (newPassword === currentPassword ? "Choose a password you are not using now" : null),
+    confirmPassword: !confirmPassword
+      ? "Please confirm your new password"
+      : confirmPassword !== newPassword
+        ? "Passwords do not match"
+        : null,
+  });
+}
+
+// New accounts are always students, so the picture is required here
+export function validateRegister({ name, email, password, confirmPassword, agreeTerms, profilePicture }) {
+  return clean({
+    profilePicture: profilePictureError(profilePicture, "student"),
     name: nameError(name),
     email: emailError(email),
     password: passwordError(password),

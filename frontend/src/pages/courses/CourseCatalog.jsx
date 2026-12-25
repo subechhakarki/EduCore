@@ -3,6 +3,7 @@ import { useSearchParams } from "react-router-dom";
 import Container from "../../components/layout/Container";
 import CourseTile from "../../components/courses/CourseTile";
 import Alert from "../../components/ui/Alert";
+import Skeleton from "../../components/ui/Skeleton";
 import Button from "../../components/ui/Button";
 import { SearchIcon } from "../../components/ui/Icons";
 import { getCourses } from "../../api/coursesApi";
@@ -67,7 +68,7 @@ export default function CourseCatalog() {
           <form
             role="search"
             onSubmit={handleSearch}
-            className="mt-6 flex max-w-[530px] items-center rounded-lg bg-white p-1.5 shadow-xl"
+            className="mt-6 flex max-w-[33.125rem] items-center rounded-lg bg-white p-1.5 shadow-xl"
           >
             <span className="mx-3 text-slate-500">
               <SearchIcon size={18} />
@@ -123,6 +124,21 @@ export default function CourseCatalog() {
           </div>
 
           <Alert>{error}</Alert>
+
+          {loading && (
+            <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {[1, 2, 3, 4].map((n) => (
+                <div key={n} className="overflow-hidden rounded-lg bg-white shadow-sm">
+                  <Skeleton className="aspect-video rounded-none" />
+                  <div className="space-y-2.5 p-3.5">
+                    <Skeleton className="h-4 w-1/3" />
+                    <Skeleton className="h-4 w-4/5" />
+                    <Skeleton className="h-3 w-1/2" />
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
 
           {!loading && !error && courses.length === 0 && (
             <div className="rounded-lg bg-white px-6 py-12 text-center">

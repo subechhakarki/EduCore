@@ -1,5 +1,5 @@
 import { ensureDatabase, testConnection } from "./db.js";
-import { createUsersTable, seedDefaultAdmin } from "../models/userModel.js";
+import { createUsersTable, movePicturesToFiles, seedDefaultAdmin } from "../models/userModel.js";
 import { createCoursesTable } from "../models/courseModel.js";
 import { createAnnouncementsTable } from "../models/announcementModel.js";
 
@@ -10,5 +10,6 @@ export async function initDb() {
     await createUsersTable();
     await createCoursesTable();
     await createAnnouncementsTable();
+    await movePicturesToFiles();
     await seedDefaultAdmin();
 }

@@ -6,10 +6,12 @@ import PasswordInput from "../../components/ui/PasswordInput";
 import Button from "../../components/ui/Button";
 import Alert from "../../components/ui/Alert";
 import PasswordRules from "../../components/auth/PasswordRules";
+import ProfilePictureInput from "../../components/ui/ProfilePictureInput";
 import { validateRegister } from "../../validators/authValidator";
 import { registerUser } from "../../api/authApi";
 import { useAuth } from "../../context/authContext";
 import { dashboardPath } from "../../utils/roles";
+import { fileToDataUrl } from "../../utils/fileToDataUrl";
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -18,7 +20,9 @@ export default function Register() {
     password: "",
     confirmPassword: "",
     agreeTerms: false,
+    profilePicture: null,
   });
+  const [picturePreview, setPicturePreview] = useState("");
   const [errors, setErrors] = useState({});
   const [serverError, setServerError] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -39,6 +43,17 @@ export default function Register() {
     if (triedSubmit) setErrors(validateRegister(next));
   }
 
+  // Shows the picked picture right away (only if it is a valid image)
+  async function handlePictureChange(file) {
+    // The file picker was closed without choosing anything
+    if (!file) return;
+    const next = { ...form, profilePicture: file };
+    setForm(next);
+    if (triedSubmit) setErrors(validateRegister(next));
+    const valid = !validateRegister(next).profilePicture;
+    setPicturePreview(valid ? await fileToDataUrl(file).catch(() => "") : "");
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setServerError("");
@@ -53,6 +68,7 @@ export default function Register() {
         name: form.name.trim(),
         email: form.email.trim(),
         password: form.password,
+        profilePicture: form.profilePicture,
       });
       navigate("/login", {
         state: { registered: "Account created. Log in with your new email and password." },
@@ -83,6 +99,12 @@ export default function Register() {
     >
       <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-4">
         <Alert>{serverError}</Alert>
+        <ProfilePictureInput
+          name={form.name}
+          preview={picturePreview}
+          onChange={handlePictureChange}
+          error={errors.profilePicture}
+        />
         <Input
           id="name"
           name="name"
@@ -128,7 +150,7 @@ export default function Register() {
           error={errors.confirmPassword}
         />
         <div>
-          <label className="flex cursor-pointer items-start gap-2.5 text-[13.5px] text-slate-700">
+          <label className="flex cursor-pointer items-start gap-2.5 text-[0.84375rem] text-slate-700">
             <input
               type="checkbox"
               name="agreeTerms"
@@ -150,13 +172,13 @@ export default function Register() {
             </span>
           </label>
           {errors.agreeTerms && (
-            <p className="mt-1.5 text-[12.5px] text-red-600">{errors.agreeTerms}</p>
+            <p className="mt-1.5 text-[0.78125rem] text-red-600">{errors.agreeTerms}</p>
           )}
         </div>
         <Button type="submit" className="w-full" disabled={submitting}>
           {submitting ? "Creating account…" : "Create account"}
         </Button>
-        <p className="text-center text-[11.5px] text-slate-500">
+        <p className="text-center text-[0.71875rem] text-slate-500">
           New accounts start as students. An admin can change your role.
         </p>
       </form>

@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useAuth } from "../../context/authContext";
 import DashboardShell from "../../components/dashboard/DashboardShell";
 import PageHeader from "../../components/dashboard/PageHeader";
 import Panel from "../../components/dashboard/Panel";
-import EmptyState from "../../components/dashboard/EmptyState";
+import EmptyState from "../../components/ui/EmptyState";
+import { SkeletonRows } from "../../components/ui/Skeleton";
+import { useToast } from "../../context/toastContext";
 import StatusLabel from "../../components/courses/StatusLabel";
 import ConfirmDialog from "../../components/ui/ConfirmDialog";
 import Button from "../../components/ui/Button";
@@ -17,14 +19,12 @@ import { formatDateTime } from "../../utils/formatDate";
 // Teachers see and manage their own courses, admins see every course.
 export default function ManageCourses() {
   const { user } = useAuth();
-  const location = useLocation();
+  const toast = useToast();
   const isAdmin = user.role === "admin";
 
   const [courses, setCourses] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-  // Message from the editor page after saving ("Course created")
-  const [message, setMessage] = useState(location.state?.message ?? "");
   const [toDelete, setToDelete] = useState(null);
   const [deleting, setDeleting] = useState(false);
 
@@ -44,10 +44,9 @@ export default function ManageCourses() {
     try {
       const data = await deleteCourse(toDelete.id);
       setCourses((list) => list.filter((c) => c.id !== toDelete.id));
-      setMessage(data.message);
-      setError("");
+      toast.success(data.message);
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     } finally {
       setDeleting(false);
       setToDelete(null);
@@ -68,14 +67,13 @@ export default function ManageCourses() {
         }
       />
 
-      <div className="flex flex-col gap-2">
-        <Alert type="success">{message}</Alert>
+      <div>
         <Alert>{error}</Alert>
       </div>
 
       <Panel title="Courses">
         {loading ? (
-          <p className="py-8 text-center text-sm text-slate-500">Loading courses…</p>
+          <SkeletonRows rows={4} label="Loading courses" />
         ) : courses.length === 0 ? (
           <EmptyState
             icon={<BookIcon />}
@@ -87,8 +85,8 @@ export default function ManageCourses() {
             </Button>
           </EmptyState>
         ) : (
-          <div className="overflow-x-auto rounded-md border border-slate-200">
-            <table className="w-full min-w-[720px] text-left text-sm">
+          <div className="relative overflow-x-auto rounded-md border border-slate-200">
+            <table className="w-full min-w-[45rem] text-left text-sm">
               <thead className="bg-slate-50 text-xs text-slate-500 uppercase">
                 <tr>
                   <th className="px-4 py-2.5 font-semibold">Course</th>
@@ -121,16 +119,16 @@ export default function ManageCourses() {
                       <div className="flex justify-end gap-1">
                         <Link
                           to={`/dashboard/courses/${c.id}/edit`}
-                          className="rounded-md px-2 py-1 text-[13px] font-semibold text-brand-600 hover:bg-brand-50"
+                          className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-brand-600 hover:bg-brand-50"
                         >
-                          Edit
+                          Edit<span className="sr-only"> {c.title}</span>
                         </Link>
                         <button
                           type="button"
                           onClick={() => setToDelete(c)}
-                          className="rounded-md px-2 py-1 text-[13px] font-semibold text-red-600 hover:bg-red-50"
+                          className="rounded-md px-2 py-1 text-[0.8125rem] font-semibold text-red-600 hover:bg-red-50"
                         >
-                          Delete
+                          Delete<span className="sr-only"> {c.title}</span>
                         </button>
                       </div>
                     </td>

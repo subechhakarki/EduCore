@@ -8,8 +8,8 @@ export default function DashboardHeader({ user, subtitle }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
-        <p className="text-[13px] text-slate-500">{formatLongDate()}</p>
-        <h1 className="mt-1 text-[26px] font-extrabold tracking-tight text-slate-900">
+        <p className="text-[0.8125rem] text-slate-500">{formatLongDate()}</p>
+        <h1 className="mt-1 text-[1.625rem] font-extrabold tracking-tight text-slate-900">
           Welcome back, {firstName}
         </h1>
         {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}

@@ -1,6 +1,8 @@
 # EduCore
 
-EduCore is an online learning website we are building for our web development module. Students can sign up, browse courses and keep track of their progress, and teachers can manage their courses.
+EduCore is an educational platform: a full-stack web app where teachers publish courses and announcements, students browse them and manage their own profile, and admins look after the accounts.
+
+It has a React frontend and an Express API with a PostgreSQL database. Every rule that matters (who can do what, what a valid form looks like, which files are allowed) is checked on the backend, and the frontend repeats the form rules so people see mistakes before they send anything.
 
 ## What it has so far
 
@@ -22,7 +24,13 @@ EduCore is an online learning website we are building for our web development mo
 
 - Frontend: React, Vite and Tailwind CSS
 - Backend: Node.js, Express and PostgreSQL, with multer (uploads), helmet and express-rate-limit (security)
-- API tests: Postman
+
+## How it works
+
+1. The browser loads the React app. Vite forwards every request that starts with `/api` or `/uploads` to the backend on port 8000.
+2. Each request goes through a route, then the middleware (login, role, file upload, login limit), then a controller, then a model that runs the SQL query.
+3. Logging in sets a JWT in an `httpOnly` cookie. When a route checks your role, it reads it fresh from the database, so a role change works straight away.
+4. Profile pictures are saved in `backend/uploads/`, and the database only stores their path.
 
 ## How to run it
 
@@ -93,25 +101,6 @@ Guests get `401 Not logged in`, the wrong role gets `403`, and a teacher touchin
 - **Uploads**: the backend checks the size and reads the first bytes of the file, so a text file renamed to `.png` is rejected. Files get a random name and are saved in `backend/uploads/`, which is not in git.
 - Passwords are hashed with bcrypt, and the login cookie can't be read by JavaScript (`httpOnly`).
 
-## Testing with Postman
-
-The `postman/` folder has a collection with a test for every API, including the cases that should fail (wrong role, bad data, wrong file type).
-
-1. Start the backend and run `npm run seed` once
-2. In Postman, import both JSON files from `postman/` and choose the **EduCore Local** environment
-3. Copy the `postman/files` folder into your Postman working directory (Settings > General > Working directory), and turn on "Allow reading files outside working directory" if a file is not found
-4. Run the whole collection in order
-
-It also runs from the terminal: `cd postman`, then
-
-```
-npx newman run EduCore.postman_collection.json -e EduCore.postman_environment.json
-```
-
-The collection deletes the users, courses and announcements it creates. Its last folder locks a made-up email to test the login limit, so your own accounts are not affected.
-
-Screenshots of the pages and of a test run are in `screenshots/`.
-
 ## Pages
 
 | Path | Who | What |
@@ -156,6 +145,10 @@ frontend/src/
     admin/ auth/ courses/ dashboard/ profile/
   utils/                  dates, roles, course images, form data
   validators/             form rules (same as the backend)
-postman/                  API tests: collection, environment and test files
-screenshots/              pages and Postman test run
 ```
+
+## Not built yet
+
+- Enrolling in a course, lessons, assignments and grades
+- Password reset by email
+- The course cards and numbers on the home page are sample data
